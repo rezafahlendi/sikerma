@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Dokumentasi Langkah Lanjutan SIKERMA Setelah Table Mapping</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      line-height: 1.55;
+      font-size: 11.5px;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      color: #0f172a;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 8px;
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 22px 0 8px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 13px;
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin: 6px 0 10px;
+    }
+
+    .meta {
+      color: #475569;
+      font-size: 11px;
+      margin-bottom: 18px;
+    }
+
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #1e40af;
+      color: white;
+      font-weight: 700;
+      text-align: left;
+      border: 1px solid #1e3a8a;
+      padding: 7px;
+      vertical-align: top;
+    }
+
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 7px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5px;
+    }
+
+    .small {
+      font-size: 10.5px;
+      color: #475569;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dokumentasi Langkah Lanjutan SIKERMA Setelah Table Mapping</h1>
+  <div class="meta">
+    Sistem: SIKERMA sebagai fitur dalam ekosistem MyUnila<br>
+    Konteks: PostgreSQL sebagai database kerja CRUD lokal, SQL Server sebagai penyimpanan resmi dan referensi<br>
+    Tanggal dokumen: 4 Juni 2026
+  </div>
+
+  <h2>1. Posisi Tahap Saat Ini</h2>
+  <p>
+    Tahap table mapping sudah berhasil divisualisasikan menjadi dua diagram utama. Diagram pertama menjelaskan alur
+    dari <code>dbsikerma.sql</code> lama menuju SQL Server hasil penyederhanaan. Diagram kedua menjelaskan alur dari
+    SQL Server menuju PostgreSQL lokal sebagai database kerja CRUD.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Artefak</th>
+        <th>Fungsi</th>
+        <th>Status</th>
+        <th>Tindak Lanjut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Diagram 1: dbsikerma lama ke SQL Server</td>
+        <td>Menjelaskan sumber tabel lama dan hasil penyederhanaan ke SQL Server.</td>
+        <td>Sudah berhasil digenerate.</td>
+        <td>Validasi tabel, atribut, dan relasi yang benar-benar dipakai.</td>
+      </tr>
+      <tr>
+        <td>Diagram 2: SQL Server ke PostgreSQL</td>
+        <td>Menjelaskan tabel referensi SQL Server dan rancangan PostgreSQL lokal.</td>
+        <td>Sudah berhasil digenerate.</td>
+        <td>Validasi struktur PostgreSQL sebagai database kerja CRUD, bukan penyimpanan final.</td>
+      </tr>
+      <tr>
+        <td>Dokumen table mapping</td>
+        <td>Menjelaskan pemetaan tabel dan kolom dari sumber lama ke target baru.</td>
+        <td>Sudah tersedia.</td>
+        <td>Dilengkapi dengan data dictionary final.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    Kesimpulan tahap saat ini: proyek belum masuk tahap coding. Tahap berikutnya adalah validasi rancangan,
+    penyusunan data dictionary, dan penetapan ERD PostgreSQL final.
+  </div>
+
+  <h2>2. Langkah Berikutnya</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Langkah</th>
+        <th>Tujuan</th>
+        <th>Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Rapikan dan validasi diagram mapping</td>
+        <td>Memastikan semua tabel, atribut, tipe data, dan relasi sudah sesuai kebutuhan sistem.</td>
+        <td>Diagram mapping final yang siap dimasukkan ke laporan.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Buat narasi penjelasan mapping</td>
+        <td>Menjelaskan alasan pemetaan tabel lama ke SQL Server dan SQL Server ke PostgreSQL.</td>
+        <td>Subbab penjelasan table mapping.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Tetapkan ERD PostgreSQL final</td>
+        <td>Menentukan struktur database kerja CRUD yang benar untuk SIKERMA lokal.</td>
+        <td>ERD PostgreSQL final.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Buat data dictionary PostgreSQL</td>
+        <td>Menjelaskan detail tabel, kolom, tipe data, PK/FK, sumber data, dan keterangan.</td>
+        <td>Dokumen data dictionary.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Validasi rancangan ke dosen</td>
+        <td>Memastikan rancangan sesuai dengan arahan akademik dan kebutuhan sistem.</td>
+        <td>Persetujuan atau catatan revisi.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Baru masuk implementasi Laravel</td>
+        <td>Menerjemahkan ERD final menjadi migration, model, API, dan logic sinkronisasi.</td>
+        <td>Database dan backend mulai dibuat.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Validasi Diagram Mapping</h2>
+
+  <h3>3.1 Diagram 1: dbsikerma lama ke SQL Server</h3>
+  <p>
+    Diagram pertama digunakan untuk menunjukkan bagaimana data lama SIKERMA disederhanakan ke SQL Server.
+    Validasi difokuskan pada tabel lama yang benar-benar masih dipakai dan tabel SQL Server yang menjadi hasil
+    penyederhanaannya.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Hal Yang Divalidasi</th>
+        <th>Pertanyaan Validasi</th>
+        <th>Catatan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tabel transaksi lama</td>
+        <td>Apakah <code>tb_kerjasama</code>, <code>tb_kerjasama_bentuk</code>, dan <code>tb_kerjasama_unit</code> sudah cukup mewakili transaksi lama?</td>
+        <td>Jika ada tabel lama lain yang masih dibutuhkan, tambahkan ke mapping.</td>
+      </tr>
+      <tr>
+        <td>Tabel mitra</td>
+        <td>Apakah data mitra cukup diwakili oleh <code>tb_mitra</code> dan <code>pdrd.dudi</code>?</td>
+        <td>Data cadangan mitra juga dapat berasal dari <code>kerjasama.mou</code>.</td>
+      </tr>
+      <tr>
+        <td>Tabel unit kerja</td>
+        <td>Apakah unit lama sudah cocok dengan <code>kerjasama.unit_mapping</code>, <code>pdrd.sms</code>, dan <code>pdrd.satuan_pendidikan</code>?</td>
+        <td>Perlu perhatian khusus karena user SIKERMA berbasis unit kerja.</td>
+      </tr>
+      <tr>
+        <td>Tabel referensi</td>
+        <td>Apakah status, sumber dana, bentuk kegiatan, bidang, dan klasifikasi mitra sudah lengkap?</td>
+        <td>Referensi menjadi dasar pilihan dropdown di sistem lokal.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Diagram 2: SQL Server ke PostgreSQL</h3>
+  <p>
+    Diagram kedua digunakan untuk menunjukkan bagaimana data referensi SQL Server dan data hasil penyederhanaan
+    digunakan oleh PostgreSQL lokal. PostgreSQL harus dipahami sebagai database kerja CRUD, bukan penyimpanan final.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Hal Yang Divalidasi</th>
+        <th>Pertanyaan Validasi</th>
+        <th>Catatan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>User dan SSO</td>
+        <td>Apakah <code>tb_users</code> sudah merepresentasikan user SSO ID Unila?</td>
+        <td>Tidak boleh dipahami sebagai registrasi user bebas.</td>
+      </tr>
+      <tr>
+        <td>Unit kerja</td>
+        <td>Apakah <code>tb_unit_kerja</code> sudah memuat fakultas, UPA, biro, dan pascasarjana?</td>
+        <td>Unit kerja menentukan kepemilikan data dan hak akses.</td>
+      </tr>
+      <tr>
+        <td>Sinkronisasi</td>
+        <td>Apakah tabel transaksi sudah memiliki <code>legacy_id</code>, <code>sqlserver_reference_id</code>, dan <code>sync_status</code>?</td>
+        <td>Kolom ini penting untuk relasi PostgreSQL ke SQL Server.</td>
+      </tr>
+      <tr>
+        <td>Tabel transaksi</td>
+        <td>Apakah <code>tb_kerjasama</code>, <code>tb_kegiatan</code>, <code>tb_pencairan</code>, dan <code>tb_target</code> sudah sesuai kebutuhan CRUD?</td>
+        <td>Jika tahap awal terlalu besar, modul bisa diprioritaskan.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Rancangan ERD PostgreSQL Final</h2>
+  <p>
+    Setelah mapping berhasil dibuat, langkah berikutnya adalah menetapkan ERD PostgreSQL final. ERD final tidak harus
+    menyalin seluruh SQL Server. ERD PostgreSQL harus mengikuti kebutuhan proses aplikasi lokal.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kelompok Tabel</th>
+        <th>Tabel</th>
+        <th>Fungsi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Master</td>
+        <td><code>tb_unit_kerja</code>, <code>tb_role</code>, <code>tb_users</code>, <code>tb_status_kerjasama</code>, <code>tb_sumber_dana</code>, <code>tb_bentuk_kegiatan</code>, <code>tb_bidang_usaha</code>, <code>tb_klasifikasi_mitra</code>, <code>tb_mitra</code></td>
+        <td>Menyediakan data dasar dan referensi untuk proses CRUD.</td>
+      </tr>
+      <tr>
+        <td>Transaksi</td>
+        <td><code>tb_kerjasama</code>, <code>tb_kerjasama_usulan</code>, <code>tb_kegiatan</code>, <code>tb_pencairan</code>, <code>tb_target</code></td>
+        <td>Menyimpan proses utama aplikasi SIKERMA lokal.</td>
+      </tr>
+      <tr>
+        <td>Detail</td>
+        <td><code>tb_kerjasama_bentuk</code>, <code>tb_kerjasama_anggota</code>, <code>tb_kerjasama_penggiat</code>, <code>tb_kerjasama_lampiran</code>, <code>tb_kerjasama_termin</code>, <code>tb_pencairan_dokumen</code>, <code>tb_target_detail</code></td>
+        <td>Menyimpan rincian dari transaksi utama.</td>
+      </tr>
+      <tr>
+        <td>Sistem</td>
+        <td><code>tb_user_acces_logs</code>, kolom <code>sync_status</code>, kolom <code>sqlserver_reference_id</code>, kolom <code>legacy_id</code></td>
+        <td>Mendukung audit, sinkronisasi, dan pelacakan data sumber.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Data Dictionary Yang Perlu Dibuat</h2>
+  <p>
+    Data dictionary menjadi jembatan antara diagram mapping dan implementasi migration Laravel. Dokumen ini wajib
+    menjelaskan setiap tabel dan kolom secara detail.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kolom Data Dictionary</th>
+        <th>Penjelasan</th>
+        <th>Contoh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Nama tabel</td>
+        <td>Nama tabel PostgreSQL final.</td>
+        <td><code>tb_kerjasama</code></td>
+      </tr>
+      <tr>
+        <td>Nama kolom</td>
+        <td>Nama atribut dalam tabel.</td>
+        <td><code>nomor_dokumen</code></td>
+      </tr>
+      <tr>
+        <td>Tipe data</td>
+        <td>Tipe data PostgreSQL atau tipe data konseptual.</td>
+        <td><code>varchar(200)</code></td>
+      </tr>
+      <tr>
+        <td>Key</td>
+        <td>Status kolom sebagai PK, FK, atau atribut biasa.</td>
+        <td><code>FK</code></td>
+      </tr>
+      <tr>
+        <td>Sumber data</td>
+        <td>Asal data dari SQL Server, SSO, input lokal, atau default sistem.</td>
+        <td><code>kerjasama.mou.sk_mou</code></td>
+      </tr>
+      <tr>
+        <td>Keterangan</td>
+        <td>Makna bisnis kolom.</td>
+        <td>Nomor dokumen kerja sama.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Pertanyaan Validasi Untuk Dosen</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Pertanyaan</th>
+        <th>Tujuan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Apakah PostgreSQL sudah tepat digunakan sebagai database kerja CRUD, sedangkan SQL Server sebagai penyimpanan final?</td>
+        <td>Memvalidasi arsitektur utama sistem.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Apakah user berbasis SSO ID Unila dan unit kerja sudah tepat untuk kebutuhan SIKERMA?</td>
+        <td>Memvalidasi konsep user dan hak akses.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Apakah table mapping dari database lama ke SQL Server dan PostgreSQL sudah sesuai?</td>
+        <td>Memvalidasi rancangan migrasi data.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Apakah modul target, pencairan, dan kegiatan perlu masuk tahap awal atau bisa dijadikan tahap lanjutan?</td>
+        <td>Menentukan prioritas implementasi.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Apakah ERD PostgreSQL final boleh menambahkan atribut sinkronisasi seperti <code>sync_status</code> dan <code>sqlserver_reference_id</code>?</td>
+        <td>Memastikan rancangan PostgreSQL sesuai kebutuhan sinkronisasi.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. Urutan Setelah Rancangan Disetujui</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Urutan</th>
+        <th>Pekerjaan</th>
+        <th>Keterangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Revisi migration PostgreSQL</td>
+        <td>Menyesuaikan migration Laravel dengan ERD final.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Buat seed master</td>
+        <td>Memasukkan unit kerja, role, status, sumber dana, dan referensi awal.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Buat simulasi SSO lokal</td>
+        <td>Login lokal tetap mengikuti struktur SSO ID Unila.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Buat koneksi SQL Server</td>
+        <td>Laravel membaca referensi dan mengirim data final ke SQL Server.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Buat API CRUD PostgreSQL</td>
+        <td>API untuk kerja sama, usulan, kegiatan, pencairan, dan target.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Buat proses approval</td>
+        <td>Data berubah dari draft/submitted menjadi approved.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Buat sinkronisasi ke SQL Server</td>
+        <td>Data approved dikirim ke SQL Server dan status sinkronisasi dicatat.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Buat frontend React</td>
+        <td>Membangun halaman sesuai API dan alur proses.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warning">
+    Catatan penting: jangan masuk ke implementasi kode sebelum ERD PostgreSQL final dan data dictionary selesai.
+    Jika langsung coding, risiko revisi migration dan struktur tabel akan jauh lebih besar.
+  </div>
+
+  <h2>8. Kebutuhan Agar PDF Lebih Rapi</h2>
+  <p>
+    PDF ini dibuat dari HTML/CSS dan dirender menggunakan Microsoft Edge headless. Cara ini sudah cukup rapi untuk
+    tabel, heading, dan dokumen laporan. Jika ingin hasil yang lebih profesional seperti dokumen akademik lengkap
+    dengan daftar isi otomatis, nomor halaman, caption tabel, dan ekspor Word, maka alat tambahan yang disarankan adalah:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Alat</th>
+        <th>Fungsi</th>
+        <th>Manfaat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pandoc</td>
+        <td>Konversi Markdown/HTML ke PDF atau DOCX.</td>
+        <td>Sangat cocok untuk dokumen akademik yang rapi.</td>
+      </tr>
+      <tr>
+        <td>LaTeX / TeX Live</td>
+        <td>Renderer PDF akademik.</td>
+        <td>Hasil paling rapi untuk laporan formal, tetapi instalasinya besar.</td>
+      </tr>
+      <tr>
+        <td>wkhtmltopdf</td>
+        <td>Konversi HTML ke PDF.</td>
+        <td>Ringan dan stabil untuk dokumen tabel.</td>
+      </tr>
+      <tr>
+        <td>LibreOffice</td>
+        <td>Konversi DOCX ke PDF.</td>
+        <td>Berguna jika ingin hasil akhir dalam format Word dan PDF.</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

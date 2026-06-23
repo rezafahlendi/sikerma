@@ -1,0 +1,205 @@
+flowchart LR
+    %% TABLE MAPPING SIKERMA - DRAW.IO MERMAID
+    %% Paste from "flowchart LR" into draw.io Mermaid dialog.
+
+    subgraph MYSQL["dbsikerma.sql - Database Lama SIKERMA"]
+        MY_USERS["tb_users<br/>username<br/>full_name<br/>level<br/>id_unit_kerja"]
+        MY_UNIT["tb_unit_kerja<br/>id<br/>kode_unit<br/>unit<br/>nama_pendek<br/>id_sms"]
+        MY_UNIT_SIMREN["unit_kerja_simren<br/>id_unit<br/>nama_unit<br/>akronim"]
+        MY_MITRA["tb_mitra<br/>id<br/>id_klasifikasi<br/>nama<br/>id_country<br/>alamat<br/>email<br/>npwp<br/>tlp<br/>web"]
+        MY_KLASIFIKASI["tb_klasifikasi_mitra<br/>id<br/>jenis<br/>klasifikasi<br/>bobot"]
+        MY_BENTUK["tb_bentuk_kegiatan<br/>id<br/>bentuk_kegiatan<br/>keterangan"]
+        MY_STATUS["tb_status_kerjasama<br/>id<br/>status<br/>keterangan"]
+        MY_SUMBER["tb_sumber_dana<br/>id<br/>sumber_dana"]
+        MY_SASARAN["tb_sasaran_program<br/>id<br/>sasaran<br/>level"]
+        MY_INDIKATOR["tb_indikator<br/>id<br/>id_sasaran<br/>indikator<br/>volume<br/>satuan"]
+        MY_TARGET["tb_target<br/>id<br/>id_unit<br/>tahun<br/>mou<br/>moa<br/>ia<br/>aktif<br/>kadaluarsa"]
+        MY_USULAN["tb_kersama_usulan<br/>id<br/>id_user_pengusul<br/>unit_kerja<br/>judul<br/>mitra<br/>status<br/>deskripsi"]
+        MY_KERJASAMA["tb_kerjasama<br/>id<br/>id_status<br/>nomor_dokumen<br/>judul_kerjasama<br/>tgl_awal<br/>tgl_berakhir<br/>anggaran<br/>verif_status"]
+        MY_KERJASAMA_BENTUK["tb_kerjasama_bentuk<br/>id<br/>id_kerjasama<br/>id_bentuk<br/>id_sasaran<br/>id_indikator<br/>penerimaan<br/>volume"]
+        MY_KERJASAMA_UNIT["tb_kerjasama_unit<br/>id_kerjasama<br/>id_unit_pelaksana<br/>id_unit_utama"]
+        MY_PENGGIAT["tb_kerjasama_penggiat<br/>id<br/>id_kerjasama<br/>id_mitra<br/>pihak<br/>nama_penandatangan<br/>nama_pj"]
+        MY_KEGIATAN["tb_kegiatan<br/>id_kegiatan<br/>id_kerjasama<br/>id_bentuk_kegiatan<br/>id_unit<br/>judul_kegiatan<br/>tgl_kegiatan<br/>jumlah_anggaran<br/>status_validasi"]
+        MY_PENCAIRAN["tb_pencairan<br/>id_pencairan<br/>id_unit<br/>id_kerjasama<br/>jml_trf_mitra<br/>jml_dicairkan<br/>status"]
+    end
+
+    subgraph SQLREF["SQL Server - Hasil Penarikan dan Referensi"]
+        SQL_MOU["kerjasama.mou<br/>id_mou<br/>id_sp<br/>id_dudi<br/>sk_mou<br/>judul_mou<br/>uraian_mou<br/>tgl_mulai<br/>tgl_selesai<br/>id_jenis_dokumen"]
+        SQL_SMSKER["kerjasama.sms_kerjasama<br/>id_sms_kerjasama<br/>id_mou<br/>id_sms<br/>id_stat_kerjasama<br/>id_sumber_dana<br/>id_bid_kerjasama<br/>id_kriteria_mitra<br/>id_bntk_giat_kerjasama<br/>besaran_kerjasama"]
+        SQL_UNITMAP["kerjasama.unit_mapping<br/>id_unit_mapping<br/>sikerma_unit_id<br/>kode_unit<br/>unit_nama<br/>nama_pendek<br/>id_sms"]
+        SQL_DUDI["pdrd.dudi<br/>id_dudi<br/>nm_lemb<br/>email<br/>npwp<br/>jln<br/>no_tel<br/>website"]
+        SQL_SP["pdrd.satuan_pendidikan<br/>id_sp<br/>nm_lemb<br/>nm_singkat"]
+        SQL_SMS["pdrd.sms<br/>id_sms<br/>nm_lemb<br/>kode_prodi<br/>singkatan<br/>id_sp"]
+        SQL_REF_STATUS["ref.status_kerjasama<br/>id_stat_kerjasama<br/>nm_stat_kerjasama"]
+        SQL_REF_DANA["ref.sumber_dana<br/>id_sumber_dana<br/>nm_sumber_dana"]
+        SQL_REF_BENTUK["ref.bentuk_kegiatan_kerjasama<br/>id_bntk_giat_kerjasama<br/>nm_bntk_giat_kerjasama"]
+        SQL_REF_BIDANG["ref.bidang_kerjasama<br/>id_bid_kerjasama<br/>nm_bid_kerjasama"]
+        SQL_REF_KRITERIA["ref.kriteria_mitra<br/>id_kriteria_mitra<br/>nm_kriteria_mitra"]
+        SQL_REF_TINGKAT["ref.tingkat_kerjasama<br/>id_tingkat_kerjasama<br/>nm_tingkat_kerjasama"]
+    end
+
+    subgraph PG["PostgreSQL Lokal - Database Kerja CRUD SIKERMA"]
+        PG_ROLE["tb_role<br/>id_role<br/>code<br/>name<br/>description<br/>is_active"]
+        PG_USERS["tb_users<br/>id_users<br/>myunila_id_pengguna<br/>sso_id<br/>email<br/>name<br/>id_unit_kerja<br/>role_id<br/>is_active"]
+        PG_LOGS["tb_user_acces_logs<br/>id_user_acces_log<br/>id_users<br/>sso_id<br/>ip_address<br/>login_at<br/>source"]
+        PG_UNIT["tb_unit_kerja<br/>id_unit_kerja<br/>id_unit_parent<br/>kode_unit<br/>nama_unit<br/>nama_pendek<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_UNIT_SIMREN["tb_unit_kerja_simren<br/>id_unit_kerja_simren<br/>id_unit_kerja<br/>nama_unit<br/>akronim"]
+        PG_COUNTRY["tb_country<br/>id_country<br/>country_name<br/>code1<br/>code2"]
+        PG_MITRA["tb_mitra<br/>id_mitra<br/>id_klasifikasi_mitra<br/>id_country<br/>id_bidang_usaha<br/>nama<br/>email<br/>npwp<br/>alamat<br/>provinsi<br/>tlp<br/>web"]
+        PG_KLASIFIKASI["tb_klasifikasi_mitra<br/>id_klasifikasi_mitra<br/>jenis<br/>klasifikasi<br/>bobot<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_STATUS["tb_status_kerjasama<br/>id_status_kerjasama<br/>status<br/>is_active<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_DANA["tb_sumber_dana<br/>id_sumber_dana<br/>nama_sumber_dana<br/>is_active<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_BENTUK["tb_bentuk_kegiatan<br/>id_bentuk_kegiatan<br/>nama_bentuk_kegiatan<br/>is_active<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_BIDANG["tb_bidang_usaha<br/>id_bidang_usaha<br/>nama_bidang_usaha<br/>is_active<br/>legacy_id<br/>sqlserver_reference_id"]
+        PG_JENISDOK["tb_jenis_dokumen<br/>id_jenis_dokumen<br/>nama<br/>is_active"]
+        PG_SASARAN["tb_sasaran_program<br/>id_sasaran_program<br/>sasaran<br/>level<br/>legacy_id"]
+        PG_INDIKATOR["tb_indikator<br/>id_indikator<br/>id_sasaran_program<br/>indikator<br/>default_volume<br/>default_satuan<br/>legacy_id"]
+        PG_TARGET_KAT["tb_target_kategori<br/>id_target_kategori<br/>nama<br/>is_active"]
+        PG_TARGET["tb_target<br/>id_target<br/>id_unit_kerja<br/>tahun<br/>status<br/>created_by<br/>legacy_id"]
+        PG_TARGET_DETAIL["tb_target_detail<br/>id_target_detail<br/>id_target<br/>id_target_kategori<br/>nilai_target<br/>nilai_realisasi"]
+        PG_USULAN["tb_kerjasama_usulan<br/>id_kerjasama_usulan<br/>id_user<br/>id_unit_kerja<br/>id_mitra<br/>id_country<br/>id_bentuk_kegiatan<br/>id_bidang_usaha<br/>judul<br/>status_usulan<br/>nama_usulan<br/>email_pengusul<br/>deskripsi"]
+        PG_KERJASAMA["tb_kerjasama<br/>id_kerjasama<br/>legacy_id<br/>sqlserver_reference_id<br/>id_status_kerjasama<br/>id_jenis_dokumen<br/>id_sumber_dana<br/>id_unit_kerja<br/>id_users<br/>nomor_dokumen<br/>judul_kerjasama<br/>tgl_awal<br/>tgl_berakhir<br/>anggaran<br/>verif_status<br/>crud_status<br/>sync_status"]
+        PG_KERJASAMA_BENTUK["tb_kerjasama_bentuk<br/>id_kerjasama_bentuk<br/>id_kerjasama<br/>id_bentuk_kegiatan<br/>id_sasaran_program<br/>id_indikator<br/>penerimaan<br/>volume<br/>satuan"]
+        PG_ANGGOTA["tb_kerjasama_anggota<br/>id_kerjasama_anggota<br/>id_kerjasama<br/>tipe_anggota<br/>nama<br/>nomor_identitas<br/>id_unit_kerja"]
+        PG_PENGGIAT["tb_kerjasama_penggiat<br/>id_kerjasama_penggiat<br/>id_kerjasama<br/>id_mitra<br/>pihak<br/>nama_penandatangan<br/>jabatan_penandatangan<br/>nama_pj<br/>jabatan_pj"]
+        PG_LAMPIRAN["tb_kerjasama_lampiran<br/>id_kerjasama_lampiran<br/>id_kerjasama<br/>jenis_lampiran<br/>file_path<br/>link_url<br/>uploaded_by"]
+        PG_TERMIN["tb_kerjasama_termin<br/>id_kerjasama_termin<br/>id_kerjasama<br/>termin_ke<br/>bulan<br/>tahun<br/>anggaran"]
+        PG_KEGIATAN["tb_kegiatan<br/>id_kegiatan<br/>id_kerjasama<br/>id_bentuk_kegiatan<br/>id_unit_kerja<br/>judul_kegiatan<br/>tgl_kegiatan<br/>jumlah_anggaran<br/>status_validasi"]
+        PG_KEGIATAN_LAMP["tb_kegiatan_lampiran<br/>id_kegiatan_lampiran<br/>id_kegiatan<br/>jenis_lampiran<br/>file_path"]
+        PG_PENCAIRAN["tb_pencairan<br/>id_pencairan<br/>id_unit_kerja<br/>id_kerjasama<br/>penanggung_jawab<br/>jml_trf_mitra<br/>jml_dicairkan<br/>status"]
+        PG_PENCAIRAN_DOK["tb_pencairan_dokumen<br/>id_pencairan_dokumen<br/>id_pencairan<br/>jenis_dokumen<br/>file_path<br/>nomor_dokumen<br/>tanggal_dokumen"]
+    end
+
+    subgraph SQLFINAL["SQL Server Final - Penyimpanan Resmi SIKERMA"]
+        FINAL_MOU["kerjasama.mou<br/>data kerja sama final"]
+        FINAL_SMSKER["kerjasama.sms_kerjasama<br/>detail unit, status, dana, bentuk, nilai"]
+        FINAL_DUDI["pdrd.dudi<br/>data mitra final atau referensi"]
+        FINAL_REF["ref.*<br/>referensi final"]
+    end
+
+    subgraph SSO["MyUnila / SSO ID Unila"]
+        SSO_USER["SSO ID Unila<br/>id_pengguna<br/>sso_id<br/>email<br/>name<br/>unit kerja"]
+        SSO_UNIT["Master Unit Unila<br/>8 fakultas<br/>3 UPA<br/>7 biro<br/>1 pascasarjana"]
+    end
+
+    %% SSO and user mapping
+    SSO_USER -->|"id_pengguna, sso_id, email, name"| PG_USERS
+    SSO_UNIT -->|"unit resmi Unila"| PG_UNIT
+    PG_ROLE -->|"role_id"| PG_USERS
+    PG_UNIT -->|"id_unit_kerja"| PG_USERS
+    PG_USERS -->|"login_at, ip_address"| PG_LOGS
+
+    %% Old MySQL to SQL Server simplification
+    MY_KERJASAMA -->|"disederhanakan"| SQL_MOU
+    MY_KERJASAMA -->|"detail nilai dan status"| SQL_SMSKER
+    MY_UNIT -->|"mapping unit"| SQL_UNITMAP
+    MY_MITRA -->|"mapping mitra"| SQL_DUDI
+    MY_STATUS --> SQL_REF_STATUS
+    MY_SUMBER --> SQL_REF_DANA
+    MY_BENTUK --> SQL_REF_BENTUK
+    MY_KLASIFIKASI --> SQL_REF_KRITERIA
+
+    %% SQL Server references to PostgreSQL
+    SQL_UNITMAP -->|"sikerma_unit_id, kode_unit, unit_nama"| PG_UNIT
+    SQL_SMS -->|"id_sms, nm_lemb, kode_prodi, singkatan"| PG_UNIT
+    SQL_SP -->|"id_sp, nm_lemb, nm_singkat"| PG_UNIT
+    MY_UNIT_SIMREN -->|"nama_unit, akronim"| PG_UNIT_SIMREN
+    PG_UNIT --> PG_UNIT_SIMREN
+
+    SQL_REF_STATUS -->|"nm_stat_kerjasama"| PG_STATUS
+    SQL_REF_DANA -->|"nm_sumber_dana"| PG_DANA
+    SQL_REF_BENTUK -->|"nm_bntk_giat_kerjasama"| PG_BENTUK
+    SQL_REF_BIDANG -->|"nm_bid_kerjasama"| PG_BIDANG
+    SQL_REF_KRITERIA -->|"nm_kriteria_mitra"| PG_KLASIFIKASI
+    SQL_REF_TINGKAT -.->|"opsional tingkat kerja sama"| PG_KERJASAMA
+
+    SQL_DUDI -->|"id_dudi, nm_lemb, email, npwp, alamat, no_tel, website"| PG_MITRA
+    MY_MITRA -->|"nama, email, npwp, alamat, provinsi, tlp, web"| PG_MITRA
+    SQL_MOU -->|"nm_dudi, npwp_dudi, tel_kantor cadangan"| PG_MITRA
+    PG_COUNTRY -->|"id_country"| PG_MITRA
+    PG_KLASIFIKASI -->|"id_klasifikasi_mitra"| PG_MITRA
+    PG_BIDANG -->|"id_bidang_usaha"| PG_MITRA
+
+    %% Main cooperation mapping
+    SQL_MOU -->|"id_mou, sk_mou, judul_mou, uraian_mou, tgl_mulai, tgl_selesai"| PG_KERJASAMA
+    SQL_SMSKER -->|"id_stat_kerjasama, id_sumber_dana, besaran_kerjasama"| PG_KERJASAMA
+    MY_KERJASAMA -->|"nomor_dokumen, judul, tanggal, anggaran, verif_status"| PG_KERJASAMA
+    PG_STATUS -->|"id_status_kerjasama"| PG_KERJASAMA
+    PG_DANA -->|"id_sumber_dana"| PG_KERJASAMA
+    PG_JENISDOK -->|"id_jenis_dokumen"| PG_KERJASAMA
+    PG_UNIT -->|"id_unit_kerja"| PG_KERJASAMA
+    PG_USERS -->|"id_users"| PG_KERJASAMA
+
+    %% Proposal mapping
+    MY_USULAN -->|"judul, status, pengusul, email, deskripsi"| PG_USULAN
+    PG_USERS --> PG_USULAN
+    PG_UNIT --> PG_USULAN
+    PG_MITRA --> PG_USULAN
+    PG_COUNTRY --> PG_USULAN
+    PG_BENTUK --> PG_USULAN
+    PG_BIDANG --> PG_USULAN
+    PG_USULAN -->|"approved menjadi kerja sama"| PG_KERJASAMA
+
+    %% Cooperation details
+    MY_KERJASAMA_BENTUK -->|"id_bentuk, id_sasaran, id_indikator, penerimaan, volume"| PG_KERJASAMA_BENTUK
+    SQL_SMSKER -->|"id_bntk_giat_kerjasama, besaran_kerjasama"| PG_KERJASAMA_BENTUK
+    PG_KERJASAMA --> PG_KERJASAMA_BENTUK
+    PG_BENTUK --> PG_KERJASAMA_BENTUK
+    PG_SASARAN --> PG_KERJASAMA_BENTUK
+    PG_INDIKATOR --> PG_KERJASAMA_BENTUK
+
+    MY_KERJASAMA_UNIT -->|"id_unit_pelaksana, id_unit_utama"| PG_ANGGOTA
+    MY_KERJASAMA -->|"dosen_anggota, mhs_anggota"| PG_ANGGOTA
+    SQL_SMSKER -->|"id_sms"| PG_ANGGOTA
+    PG_KERJASAMA --> PG_ANGGOTA
+    PG_UNIT --> PG_ANGGOTA
+
+    MY_PENGGIAT -->|"penandatangan dan PJ"| PG_PENGGIAT
+    SQL_MOU -->|"cp, jab_cp cadangan"| PG_PENGGIAT
+    PG_KERJASAMA --> PG_PENGGIAT
+    PG_MITRA --> PG_PENGGIAT
+
+    MY_KERJASAMA -->|"file_dokumen, file_kontrak, file_kak, file_rab, link_dokumen"| PG_LAMPIRAN
+    PG_KERJASAMA --> PG_LAMPIRAN
+
+    MY_KERJASAMA -->|"termin1, termin2, termin3"| PG_TERMIN
+    PG_KERJASAMA --> PG_TERMIN
+
+    %% Activity, target, disbursement
+    MY_KEGIATAN -->|"judul, tanggal, anggaran, validasi, file_laporan"| PG_KEGIATAN
+    PG_KERJASAMA --> PG_KEGIATAN
+    PG_BENTUK --> PG_KEGIATAN
+    PG_UNIT --> PG_KEGIATAN
+    MY_KEGIATAN -->|"file_laporan"| PG_KEGIATAN_LAMP
+    PG_KEGIATAN --> PG_KEGIATAN_LAMP
+
+    MY_TARGET -->|"id_unit, tahun, status"| PG_TARGET
+    MY_TARGET -->|"mou, moa, ia, aktif, kadaluarsa, perpanjangan, tidak_aktif"| PG_TARGET_DETAIL
+    PG_UNIT --> PG_TARGET
+    PG_TARGET --> PG_TARGET_DETAIL
+    PG_TARGET_KAT --> PG_TARGET_DETAIL
+
+    MY_SASARAN -->|"sasaran, level"| PG_SASARAN
+    MY_INDIKATOR -->|"indikator, volume, satuan"| PG_INDIKATOR
+    PG_SASARAN --> PG_INDIKATOR
+
+    MY_PENCAIRAN -->|"id_unit, id_kerjasama, jumlah, penanggungjawab, status"| PG_PENCAIRAN
+    MY_PENCAIRAN -->|"surat_pengajuan, sptjm, bukti_trf, rab, laporan, sp2d, spp"| PG_PENCAIRAN_DOK
+    PG_UNIT --> PG_PENCAIRAN
+    PG_KERJASAMA --> PG_PENCAIRAN
+    PG_PENCAIRAN --> PG_PENCAIRAN_DOK
+
+    %% PostgreSQL to SQL Server final
+    PG_KERJASAMA -->|"approved + sync_status pending"| FINAL_MOU
+    PG_KERJASAMA -->|"status, dana, nilai"| FINAL_SMSKER
+    PG_KERJASAMA_BENTUK -->|"bentuk kegiatan dan penerimaan"| FINAL_SMSKER
+    PG_ANGGOTA -->|"unit/prodi anggota"| FINAL_SMSKER
+    PG_MITRA -->|"mitra baru atau update mitra"| FINAL_DUDI
+    PG_STATUS --> FINAL_REF
+    PG_DANA --> FINAL_REF
+    PG_BENTUK --> FINAL_REF
+    PG_BIDANG --> FINAL_REF
+    PG_KLASIFIKASI --> FINAL_REF
+
+    %% Sync status note
+    PG_KERJASAMA -.->|"sync_status: pending, synced, failed<br/>synced_at dan sync_error"| SQLFINAL

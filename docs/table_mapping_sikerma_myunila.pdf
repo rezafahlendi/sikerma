@@ -1,0 +1,1466 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R ] /Count 13 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2326 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+() Tj
+T*
+(TABLE MAPPING SISTEM SIKERMA DALAM EKOSISTEM MYUNILA) Tj
+T*
+(====================================================) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(1. Tujuan Dokumen) Tj
+T*
+(-----------------) Tj
+T*
+() Tj
+T*
+(Dokumen ini berisi rancangan table mapping untuk sistem SIKERMA baru. Mapping disusun berdasarkan tiga sumber utama:) Tj
+T*
+() Tj
+T*
+(1. dbsikerma.sql sebagai database lama SIKERMA berbasis MySQL.) Tj
+T*
+(2. script and data sikerma.sql sebagai hasil penarikan dan penyederhanaan data lama ke SQL Server.) Tj
+T*
+(3. Rancangan PostgreSQL lokal sebagai database kerja CRUD SIKERMA.) Tj
+T*
+() Tj
+T*
+(Dokumen ini juga mengikuti konsep terbaru bahwa SIKERMA adalah salah satu fitur dalam ekosistem MyUnila, menggunakan) Tj
+T*
+(login SSO ID Unila, dan user sistem direpresentasikan sebagai unit kerja.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(2. Prinsip Arsitektur Data) Tj
+T*
+(--------------------------) Tj
+T*
+() Tj
+T*
+(Arsitektur data yang digunakan:) Tj
+T*
+() Tj
+T*
+(React -> Laravel -> PostgreSQL -> SQL Server) Tj
+T*
+() Tj
+T*
+(Penjelasan:) Tj
+T*
+() Tj
+T*
+(- React digunakan sebagai frontend.) Tj
+T*
+(- Laravel digunakan sebagai backend dan penghubung database.) Tj
+T*
+(- PostgreSQL digunakan sebagai database kerja CRUD lokal.) Tj
+T*
+(- SQL Server digunakan sebagai database resmi penyimpanan data lama dan data baru yang final.) Tj
+T*
+(- dbsikerma.sql digunakan sebagai sumber historis database SIKERMA lama.) Tj
+T*
+(- script and data sikerma.sql digunakan sebagai sumber SQL Server yang sudah disederhanakan.) Tj
+T*
+() Tj
+T*
+(PostgreSQL tidak diposisikan sebagai penyimpanan akhir. PostgreSQL menyimpan proses aplikasi seperti draft, usulan,) Tj
+T*
+(validasi, status CRUD, status sinkronisasi, dan data kerja sementara. Setelah data valid atau approved, data final) Tj
+T*
+(dikirim ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3. Konsep Mapping Berlapis) Tj
+T*
+(--------------------------) Tj
+T*
+() Tj
+T*
+(Table mapping pada SIKERMA tidak hanya satu arah. Mapping harus dilihat dalam tiga lapisan:) Tj
+T*
+() Tj
+T*
+(1. dbsikerma.sql -> SQL Server) Tj
+T*
+(   Data lama SIKERMA ditarik dan disederhanakan ke tabel SQL Server.) Tj
+T*
+() Tj
+T*
+(2. SQL Server -> PostgreSQL) Tj
+T*
+(   Data referensi dan data yang dibutuhkan aplikasi dibaca atau disalin ke PostgreSQL sebagai database kerja.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1849 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(3. PostgreSQL -> SQL Server) Tj
+T*
+(   Data baru hasil CRUD lokal dikirim kembali ke SQL Server setelah final.) Tj
+T*
+() Tj
+T*
+(Dengan konsep ini, PostgreSQL perlu menyimpan ID sumber dan status sinkronisasi agar hubungan data dengan SQL Server) Tj
+T*
+(tetap dapat dilacak.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(4. Kategori Mapping) Tj
+T*
+(-------------------) Tj
+T*
+() Tj
+T*
+(Jenis mapping yang digunakan:) Tj
+T*
+() Tj
+T*
+(- langsung: kolom sumber langsung dipakai sebagai kolom tujuan.) Tj
+T*
+(- transformasi: nilai diubah format atau maknanya.) Tj
+T*
+(- gabungan: beberapa kolom sumber digabung menjadi satu kolom tujuan.) Tj
+T*
+(- split: satu tabel atau satu kolom sumber dipecah menjadi beberapa tabel tujuan.) Tj
+T*
+(- default: nilai tidak tersedia di sumber dan diisi nilai awal.) Tj
+T*
+(- input_baru: data tidak berasal dari sistem lama, tetapi diinput dari aplikasi baru.) Tj
+T*
+(- referensi: data tidak selalu disalin penuh, tetapi dipakai sebagai acuan dari SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5. Daftar Tabel Sumber) Tj
+T*
+(----------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5.1 Tabel Penting Dari dbsikerma.sql) Tj
+T*
+() Tj
+T*
+(Tabel lama SIKERMA yang relevan:) Tj
+T*
+() Tj
+T*
+(- tb_users.) Tj
+T*
+(- tb_unit_kerja.) Tj
+T*
+(- unit_kerja_simren.) Tj
+T*
+(- tb_country.) Tj
+T*
+(- tb_mitra.) Tj
+T*
+(- tb_klasifikasi_mitra.) Tj
+T*
+(- tb_bentuk_kegiatan.) Tj
+T*
+(- tb_status_kerjasama.) Tj
+T*
+(- tb_sumber_dana.) Tj
+T*
+(- tb_sasaran_program.) Tj
+T*
+(- tb_indikator.) Tj
+T*
+(- tb_target.) Tj
+T*
+(- tb_kersama_usulan.) Tj
+T*
+(- tb_kerjasama.) Tj
+T*
+(- tb_kerjasama_bentuk.) Tj
+T*
+(- tb_kerjasama_penggiat.) Tj
+T*
+(- tb_kerjasama_unit.) Tj
+T*
+(- tb_kegiatan.) Tj
+T*
+(- tb_pencairan.) Tj
+T*
+() Tj
+T*
+(Catatan: tabel teknis Laravel lama seperti cache, jobs, sessions, migrations, dan password_reset_tokens tidak menjadi) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1411 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(sumber utama rancangan SIKERMA baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5.2 Tabel Penting Dari SQL Server) Tj
+T*
+() Tj
+T*
+(Tabel hasil penyederhanaan:) Tj
+T*
+() Tj
+T*
+(- kerjasama.mou.) Tj
+T*
+(- kerjasama.sms_kerjasama.) Tj
+T*
+(- kerjasama.unit_mapping.) Tj
+T*
+(- pdrd.dudi.) Tj
+T*
+(- pdrd.satuan_pendidikan.) Tj
+T*
+(- pdrd.sms.) Tj
+T*
+(- ref.aktifitas_kerjasama.) Tj
+T*
+(- ref.bentuk_kegiatan_kerjasama.) Tj
+T*
+(- ref.bidang_kerjasama.) Tj
+T*
+(- ref.kriteria_mitra.) Tj
+T*
+(- ref.status_kerjasama.) Tj
+T*
+(- ref.sumber_dana.) Tj
+T*
+(- ref.tingkat_kerjasama.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6. Daftar Tabel Target PostgreSQL) Tj
+T*
+(---------------------------------) Tj
+T*
+() Tj
+T*
+(Tabel target PostgreSQL yang dirancang sebagai database kerja CRUD:) Tj
+T*
+() Tj
+T*
+(- tb_role.) Tj
+T*
+(- tb_users.) Tj
+T*
+(- tb_user_acces_logs.) Tj
+T*
+(- tb_unit_kerja.) Tj
+T*
+(- tb_unit_kerja_simren.) Tj
+T*
+(- tb_country.) Tj
+T*
+(- tb_status_kerjasama.) Tj
+T*
+(- tb_sumber_dana.) Tj
+T*
+(- tb_bentuk_kegiatan.) Tj
+T*
+(- tb_jenis_dokumen.) Tj
+T*
+(- tb_bidang_usaha.) Tj
+T*
+(- tb_klasifikasi_mitra.) Tj
+T*
+(- tb_sasaran_program.) Tj
+T*
+(- tb_indikator.) Tj
+T*
+(- tb_target_kategori.) Tj
+T*
+(- tb_target.) Tj
+T*
+(- tb_target_detail.) Tj
+T*
+(- tb_mitra.) Tj
+T*
+(- tb_kerjasama_usulan.) Tj
+T*
+(- tb_kerjasama.) Tj
+T*
+(- tb_kerjasama_bentuk.) Tj
+T*
+(- tb_kerjasama_lampiran.) Tj
+T*
+(- tb_kerjasama_termin.) Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2590 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(- tb_kerjasama_anggota.) Tj
+T*
+(- tb_kerjasama_penggiat.) Tj
+T*
+(- tb_kegiatan.) Tj
+T*
+(- tb_kegiatan_lampiran.) Tj
+T*
+(- tb_pencairan.) Tj
+T*
+(- tb_pencairan_dokumen.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7. Mapping User, SSO, dan Unit Kerja) Tj
+T*
+(------------------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.1 Konsep) Tj
+T*
+() Tj
+T*
+(User SIKERMA tidak dibuat melalui registrasi manual. User berasal dari SSO ID Unila. Pada tahap lokal, SSO ID Unila) Tj
+T*
+(dapat disimulasikan terlebih dahulu.) Tj
+T*
+() Tj
+T*
+(User SIKERMA adalah unit kerja atau pengguna yang mewakili unit kerja. Unit kerja terdiri dari 8 fakultas, 3 UPA, 7) Tj
+T*
+(biro, dan 1 pascasarjana.) Tj
+T*
+() Tj
+T*
+(Relasi konsep:) Tj
+T*
+() Tj
+T*
+(SSO ID Unila -> tb_users -> tb_unit_kerja -> hak akses SIKERMA) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.2 Mapping User) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| SSO Unila / MyUnila | id_pengguna | tb_users | myunila_id_pengguna | referensi | ID pengguna dari MyUnila |) Tj
+T*
+(| SSO Unila / MyUnila | sso_id | tb_users | sso_id | langsung | Identitas login resmi Unila |) Tj
+T*
+(| SSO Unila / MyUnila | email | tb_users | email | langsung | Email user |) Tj
+T*
+(| SSO Unila / MyUnila | name | tb_users | name | langsung | Nama user |) Tj
+T*
+(| tb_unit_kerja / unit master lokal | id_unit_kerja | tb_users | id_unit_kerja | referensi | Unit kerja user |) Tj
+T*
+(| tb_role | id_role | tb_users | role_id | referensi | Hak akses di fitur SIKERMA |) Tj
+T*
+(| Sistem lokal | aktif | tb_users | is_active | default | Penanda user aktif |) Tj
+T*
+() Tj
+T*
+(Catatan: tb_users lama dari dbsikerma.sql memiliki username dan password, tetapi untuk rancangan baru password lokal) Tj
+T*
+(tidak menjadi sumber utama karena autentikasi mengikuti SSO ID Unila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.3 Mapping Unit Kerja) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_unit_kerja | id | tb_unit_kerja | legacy_id | referensi | ID unit lama SIKERMA |) Tj
+T*
+(| dbsikerma.tb_unit_kerja | id_unit_utama | tb_unit_kerja | id_unit_parent | transformasi | Relasi induk unit |) Tj
+T*
+(| dbsikerma.tb_unit_kerja | kode_unit | tb_unit_kerja | kode_unit | langsung | Kode unit |) Tj
+T*
+(| dbsikerma.tb_unit_kerja | unit | tb_unit_kerja | nama_unit | langsung | Nama unit kerja |) Tj
+T*
+(| dbsikerma.tb_unit_kerja | nama_pendek | tb_unit_kerja | nama_pendek | langsung | Nama singkat |) Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2885 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(| dbsikerma.tb_unit_kerja | level | tb_unit_kerja | jenis_unit | transformasi | Dipetakan menjadi fakultas, upa, biro,) Tj
+T*
+(pascasarjana, atau subunit |) Tj
+T*
+(| kerjasama.unit_mapping | id_unit_mapping | tb_unit_kerja | sqlserver_reference_id | referensi | ID mapping unit di) Tj
+T*
+(SQL Server |) Tj
+T*
+(| kerjasama.unit_mapping | sikerma_unit_id | tb_unit_kerja | legacy_id | referensi | ID unit SIKERMA lama hasil) Tj
+T*
+(mapping |) Tj
+T*
+(| kerjasama.unit_mapping | kode_unit | tb_unit_kerja | kode_unit | langsung | Kode unit hasil mapping |) Tj
+T*
+(| kerjasama.unit_mapping | unit_nama | tb_unit_kerja | nama_unit | langsung | Nama unit hasil mapping |) Tj
+T*
+(| kerjasama.unit_mapping | nama_pendek | tb_unit_kerja | nama_pendek | langsung | Nama pendek hasil mapping |) Tj
+T*
+(| pdrd.sms | id_sms | tb_unit_kerja | sqlserver_sms_id | referensi | ID prodi/unit akademik |) Tj
+T*
+(| pdrd.sms | nm_lemb | tb_unit_kerja | nama_unit | langsung | Nama lembaga/prodi |) Tj
+T*
+(| pdrd.sms | singkatan | tb_unit_kerja | nama_pendek | langsung | Singkatan |) Tj
+T*
+() Tj
+T*
+(Catatan: pada SQL Server terdapat kolom kerjasama.unit_mapping.sikerma_unit_id. Kolom tersebut sebaiknya disimpan) Tj
+T*
+(sebagai legacy_id atau source_id agar data PostgreSQL dapat dilacak ke unit lama.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8. Mapping Master Referensi) Tj
+T*
+(---------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.1 Status Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_status_kerjasama.id | ref.status_kerjasama.id_stat_kerjasama | tb_status_kerjasama.legacy_id /) Tj
+T*
+(sqlserver_reference_id | ID referensi |) Tj
+T*
+(| dbsikerma.tb_status_kerjasama.status | ref.status_kerjasama.nm_stat_kerjasama | tb_status_kerjasama.status | Nama) Tj
+T*
+(status |) Tj
+T*
+(| dbsikerma.tb_status_kerjasama.expired_date | ref.status_kerjasama.expired_date | tb_status_kerjasama.is_active |) Tj
+T*
+(Transformasi aktif/tidak aktif |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.2 Sumber Dana) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_sumber_dana.id | ref.sumber_dana.id_sumber_dana | tb_sumber_dana.legacy_id / sqlserver_reference_id |) Tj
+T*
+(ID referensi |) Tj
+T*
+(| dbsikerma.tb_sumber_dana.sumber_dana | ref.sumber_dana.nm_sumber_dana | tb_sumber_dana.nama_sumber_dana | Nama) Tj
+T*
+(sumber dana |) Tj
+T*
+(| dbsikerma.tb_sumber_dana.expired_date | ref.sumber_dana.expired_date | tb_sumber_dana.is_active | Transformasi) Tj
+T*
+(aktif/tidak aktif |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.3 Bentuk Kegiatan) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_bentuk_kegiatan.id | ref.bentuk_kegiatan_kerjasama.id_bntk_giat_kerjasama |) Tj
+T*
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2964 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(tb_bentuk_kegiatan.legacy_id / sqlserver_reference_id | ID referensi |) Tj
+T*
+(| dbsikerma.tb_bentuk_kegiatan.bentuk_kegiatan | ref.bentuk_kegiatan_kerjasama.nm_bntk_giat_kerjasama |) Tj
+T*
+(tb_bentuk_kegiatan.nama_bentuk_kegiatan | Nama bentuk kegiatan |) Tj
+T*
+(| dbsikerma.tb_bentuk_kegiatan.expired_date | ref.bentuk_kegiatan_kerjasama.expired_date |) Tj
+T*
+(tb_bentuk_kegiatan.is_active | Transformasi aktif/tidak aktif |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.4 Bidang Usaha atau Bidang Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama.id_bidang / tb_kersama_usulan.id_bidang | ref.bidang_kerjasama.id_bid_kerjasama |) Tj
+T*
+(tb_bidang_usaha.legacy_id / sqlserver_reference_id | ID referensi |) Tj
+T*
+(| - | ref.bidang_kerjasama.nm_bid_kerjasama | tb_bidang_usaha.nama_bidang_usaha | Nama bidang |) Tj
+T*
+(| - | ref.bidang_kerjasama.expired_date | tb_bidang_usaha.is_active | Transformasi aktif/tidak aktif |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.5 Klasifikasi Mitra) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_klasifikasi_mitra.id | ref.kriteria_mitra.id_kriteria_mitra | tb_klasifikasi_mitra.legacy_id /) Tj
+T*
+(sqlserver_reference_id | ID referensi |) Tj
+T*
+(| dbsikerma.tb_klasifikasi_mitra.jenis | - | tb_klasifikasi_mitra.jenis | Jenis mitra |) Tj
+T*
+(| dbsikerma.tb_klasifikasi_mitra.klasifikasi | ref.kriteria_mitra.nm_kriteria_mitra | tb_klasifikasi_mitra.klasifikasi) Tj
+T*
+(| Nama klasifikasi |) Tj
+T*
+(| dbsikerma.tb_klasifikasi_mitra.bobot | - | tb_klasifikasi_mitra.bobot | Bobot klasifikasi |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.6 Sasaran Program dan Indikator) Tj
+T*
+() Tj
+T*
+(| Sumber Lama | Sumber SQL Server | Target PostgreSQL | Mapping |) Tj
+T*
+(|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_sasaran_program.id | - | tb_sasaran_program.legacy_id | ID sasaran lama |) Tj
+T*
+(| dbsikerma.tb_sasaran_program.sasaran | - | tb_sasaran_program.sasaran | Nama sasaran |) Tj
+T*
+(| dbsikerma.tb_sasaran_program.level | - | tb_sasaran_program.level | Level sasaran |) Tj
+T*
+(| dbsikerma.tb_indikator.id | - | tb_indikator.legacy_id | ID indikator lama |) Tj
+T*
+(| dbsikerma.tb_indikator.id_sasaran | - | tb_indikator.id_sasaran_program | Relasi ke sasaran |) Tj
+T*
+(| dbsikerma.tb_indikator.indikator | - | tb_indikator.indikator | Nama indikator |) Tj
+T*
+(| dbsikerma.tb_indikator.volume | - | tb_indikator.default_volume | Volume default |) Tj
+T*
+(| dbsikerma.tb_indikator.satuan | - | tb_indikator.default_satuan | Satuan default |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(9. Mapping Mitra) Tj
+T*
+(----------------) Tj
+T*
+() Tj
+T*
+(Mitra pada PostgreSQL dapat berasal dari dbsikerma.tb_mitra, SQL Server pdrd.dudi, atau data cadangan dari) Tj
+T*
+(kerjasama.mou.) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 4172 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_mitra | id | tb_mitra | legacy_id | referensi | ID mitra lama |) Tj
+T*
+(| pdrd.dudi | id_dudi | tb_mitra | sqlserver_reference_id | referensi | ID mitra SQL Server |) Tj
+T*
+(| dbsikerma.tb_mitra | id_klasifikasi | tb_mitra | id_klasifikasi_mitra | referensi | Klasifikasi mitra |) Tj
+T*
+(| dbsikerma.tb_mitra | id_country | tb_mitra | id_country | referensi | Negara mitra |) Tj
+T*
+(| dbsikerma.tb_mitra | id_bidang_usaha | tb_mitra | id_bidang_usaha | referensi | Bidang usaha mitra |) Tj
+T*
+(| dbsikerma.tb_mitra | nama | tb_mitra | nama | langsung | Nama mitra |) Tj
+T*
+(| pdrd.dudi | nm_lemb | tb_mitra | nama | langsung | Nama lembaga mitra |) Tj
+T*
+(| kerjasama.mou | nm_dudi | tb_mitra | nama | cadangan | Dipakai jika id_dudi tidak tersedia |) Tj
+T*
+(| dbsikerma.tb_mitra | email | tb_mitra | email | langsung | Email mitra |) Tj
+T*
+(| pdrd.dudi | email | tb_mitra | email | langsung | Email mitra SQL Server |) Tj
+T*
+(| dbsikerma.tb_mitra | npwp | tb_mitra | npwp | langsung | NPWP |) Tj
+T*
+(| pdrd.dudi | npwp | tb_mitra | npwp | langsung | NPWP SQL Server |) Tj
+T*
+(| kerjasama.mou | npwp_dudi | tb_mitra | npwp | cadangan | NPWP dari tabel MOU |) Tj
+T*
+(| dbsikerma.tb_mitra | alamat | tb_mitra | alamat | langsung | Alamat lama |) Tj
+T*
+(| pdrd.dudi | jln, rt, rw, ds_kel, kode_pos | tb_mitra | alamat | gabungan | Alamat lengkap |) Tj
+T*
+(| dbsikerma.tb_mitra | provinsi | tb_mitra | provinsi | langsung | Provinsi |) Tj
+T*
+(| dbsikerma.tb_mitra | tlp | tb_mitra | tlp | langsung | Telepon |) Tj
+T*
+(| pdrd.dudi | no_tel | tb_mitra | tlp | langsung | Telepon SQL Server |) Tj
+T*
+(| kerjasama.mou | tel_kantor | tb_mitra | tlp | cadangan | Telepon dari tabel MOU |) Tj
+T*
+(| dbsikerma.tb_mitra | web | tb_mitra | web | langsung | Website |) Tj
+T*
+(| pdrd.dudi | website | tb_mitra | web | langsung | Website SQL Server |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(10. Mapping Kerja Sama) Tj
+T*
+(----------------------) Tj
+T*
+() Tj
+T*
+(Tabel utama PostgreSQL adalah tb_kerjasama. Data berasal dari dbsikerma.tb_kerjasama, kerjasama.mou, dan) Tj
+T*
+(kerjasama.sms_kerjasama.) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama | id | tb_kerjasama | legacy_id | referensi | ID kerja sama lama MySQL |) Tj
+T*
+(| kerjasama.mou | id_mou | tb_kerjasama | sqlserver_reference_id | referensi | ID kerja sama SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | id_status | tb_kerjasama | id_status_kerjasama | referensi | Status kerja sama |) Tj
+T*
+(| kerjasama.sms_kerjasama | id_stat_kerjasama | tb_kerjasama | id_status_kerjasama | referensi | Status dari SQL) Tj
+T*
+(Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | id_jenis_dokumen | tb_kerjasama | id_jenis_dokumen | referensi | Jenis dokumen |) Tj
+T*
+(| kerjasama.mou | id_jenis_dokumen | tb_kerjasama | id_jenis_dokumen | referensi | Jenis dokumen SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | id_sumber_dana | tb_kerjasama | id_sumber_dana | referensi | Sumber dana |) Tj
+T*
+(| kerjasama.sms_kerjasama | id_sumber_dana | tb_kerjasama | id_sumber_dana | referensi | Sumber dana SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | nomor_dokumen | tb_kerjasama | nomor_dokumen | langsung | Nomor dokumen |) Tj
+T*
+(| kerjasama.mou | sk_mou | tb_kerjasama | nomor_dokumen | langsung | Nomor dokumen dari MOU |) Tj
+T*
+(| dbsikerma.tb_kerjasama | judul_kerjasama | tb_kerjasama | judul_kerjasama | langsung | Judul kerja sama |) Tj
+T*
+(| kerjasama.mou | judul_mou | tb_kerjasama | judul_kerjasama | langsung | Judul kerja sama SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | deskripsi | tb_kerjasama | deskripsi | langsung | Deskripsi |) Tj
+T*
+(| kerjasama.mou | uraian_mou | tb_kerjasama | deskripsi | langsung | Uraian kerja sama |) Tj
+T*
+(| dbsikerma.tb_kerjasama | tgl_awal | tb_kerjasama | tgl_awal | langsung | Tanggal mulai |) Tj
+T*
+(| kerjasama.mou | tgl_mulai | tb_kerjasama | tgl_awal | langsung | Tanggal mulai SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | tgl_berakhir | tb_kerjasama | tgl_berakhir | langsung | Tanggal akhir |) Tj
+T*
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 3909 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(| kerjasama.mou | tgl_selesai | tb_kerjasama | tgl_berakhir | langsung | Tanggal akhir SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | anggaran | tb_kerjasama | anggaran | langsung | Nilai anggaran |) Tj
+T*
+(| kerjasama.sms_kerjasama | besaran_kerjasama | tb_kerjasama | anggaran | langsung | Nilai kerja sama SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | verif_status | tb_kerjasama | verif_status | langsung | Status verifikasi |) Tj
+T*
+(| dbsikerma.tb_kerjasama | verif_at | tb_kerjasama | verif_at | langsung | Waktu verifikasi |) Tj
+T*
+(| dbsikerma.tb_kerjasama | verif_note | tb_kerjasama | verif_note | langsung | Catatan verifikasi |) Tj
+T*
+(| dbsikerma.tb_kerjasama | create_on | tb_kerjasama | created_at | transformasi | Tanggal dibuat |) Tj
+T*
+(| kerjasama.mou | create_date | tb_kerjasama | created_at | transformasi | Tanggal dibuat SQL Server |) Tj
+T*
+(| dbsikerma.tb_kerjasama | update_on | tb_kerjasama | updated_at | transformasi | Tanggal diperbarui |) Tj
+T*
+(| kerjasama.mou | last_update | tb_kerjasama | updated_at | transformasi | Tanggal diperbarui SQL Server |) Tj
+T*
+(| Sistem lokal | - | tb_kerjasama | crud_status | default | draft, submitted, approved, rejected |) Tj
+T*
+(| Sistem lokal | - | tb_kerjasama | sync_status | default | pending, synced, failed |) Tj
+T*
+(| Sistem lokal | - | tb_kerjasama | synced_at | input_baru | Waktu sinkron ke SQL Server |) Tj
+T*
+(| Sistem lokal | - | tb_kerjasama | sync_error | input_baru | Pesan error sinkronisasi |) Tj
+T*
+() Tj
+T*
+(Catatan: pada PostgreSQL, id_kerjasama sebaiknya menjadi UUID internal. ID lama disimpan pada legacy_id dan) Tj
+T*
+(sqlserver_reference_id.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(11. Mapping Usulan Kerja Sama) Tj
+T*
+(-----------------------------) Tj
+T*
+() Tj
+T*
+(Usulan kerja sama pada PostgreSQL berasal dari data lama dbsikerma.tb_kersama_usulan dan input baru aplikasi.) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | id | tb_kerjasama_usulan | legacy_id | referensi | ID usulan lama |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | id_user_pengusul | tb_kerjasama_usulan | id_user | referensi | User pengusul |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | unit_kerja | tb_kerjasama_usulan | id_unit_kerja | transformasi | Dicocokkan ke master) Tj
+T*
+(unit kerja |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | mitra | tb_kerjasama_usulan | id_mitra | transformasi | Dicocokkan atau dibuat mitra) Tj
+T*
+(baru |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | id_country | tb_kerjasama_usulan | id_country | referensi | Negara |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | id_bentuk | tb_kerjasama_usulan | id_bentuk_kegiatan | referensi | Bentuk kegiatan |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | id_bidang | tb_kerjasama_usulan | id_bidang_usaha | referensi | Bidang |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | judul | tb_kerjasama_usulan | judul | langsung | Judul usulan |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | status | tb_kerjasama_usulan | status_usulan | langsung | Status usulan |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | nama_pengusul | tb_kerjasama_usulan | nama_usulan | langsung | Nama pengusul |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | email | tb_kerjasama_usulan | email_pengusul | langsung | Email pengusul |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | deskripsi | tb_kerjasama_usulan | deskripsi | langsung | Deskripsi usulan |) Tj
+T*
+(| dbsikerma.tb_kersama_usulan | create_at | tb_kerjasama_usulan | created_at | transformasi | Tanggal dibuat |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12. Mapping Bentuk, Anggota, Penggiat, Termin, dan Lampiran Kerja Sama) Tj
+T*
+(----------------------------------------------------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.1 Bentuk Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 3714 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | id | tb_kerjasama_bentuk | legacy_id | referensi | ID lama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | id_kerjasama | tb_kerjasama_bentuk | id_kerjasama | referensi | Relasi kerja sama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | id_bentuk | tb_kerjasama_bentuk | id_bentuk_kegiatan | referensi | Bentuk kegiatan |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | id_sasaran | tb_kerjasama_bentuk | id_sasaran_program | referensi | Sasaran program) Tj
+T*
+(|) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | id_indikator | tb_kerjasama_bentuk | id_indikator | referensi | Indikator |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | penerimaan | tb_kerjasama_bentuk | penerimaan | langsung | Nilai penerimaan |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | volume | tb_kerjasama_bentuk | volume | langsung | Volume |) Tj
+T*
+(| dbsikerma.tb_kerjasama_bentuk | satuan | tb_kerjasama_bentuk | satuan | langsung | Satuan |) Tj
+T*
+(| kerjasama.sms_kerjasama | id_bntk_giat_kerjasama | tb_kerjasama_bentuk | id_bentuk_kegiatan | referensi | Bentuk) Tj
+T*
+(kegiatan SQL Server |) Tj
+T*
+(| kerjasama.sms_kerjasama | besaran_kerjasama | tb_kerjasama_bentuk | penerimaan | langsung | Nilai kerja sama |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.2 Anggota Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama_unit | id_kerjasama | tb_kerjasama_anggota | id_kerjasama | referensi | Relasi kerja sama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_unit | id_unit_pelaksana | tb_kerjasama_anggota | id_unit_kerja | referensi | Unit pelaksana) Tj
+T*
+(|) Tj
+T*
+(| dbsikerma.tb_kerjasama_unit | id_unit_utama | tb_kerjasama_anggota | id_unit_kerja | referensi | Unit utama jika) Tj
+T*
+(diperlukan |) Tj
+T*
+(| dbsikerma.tb_kerjasama | dosen_anggota | tb_kerjasama_anggota | nama | split | Dipecah menjadi anggota bertipe dosen) Tj
+T*
+(|) Tj
+T*
+(| dbsikerma.tb_kerjasama | mhs_anggota | tb_kerjasama_anggota | nama | split | Dipecah menjadi anggota bertipe) Tj
+T*
+(mahasiswa |) Tj
+T*
+(| kerjasama.sms_kerjasama | id_sms | tb_kerjasama_anggota | id_unit_kerja | referensi | Unit/prodi dari SQL Server |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.3 Penggiat Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | id | tb_kerjasama_penggiat | legacy_id | referensi | ID lama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | id_kerjasama | tb_kerjasama_penggiat | id_kerjasama | referensi | Relasi kerja) Tj
+T*
+(sama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | id_mitra | tb_kerjasama_penggiat | id_mitra | referensi | Relasi mitra |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | pihak | tb_kerjasama_penggiat | pihak | langsung | Pihak kerja sama |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | nama_penandatangan | tb_kerjasama_penggiat | nama_penandatangan | langsung | Nama) Tj
+T*
+(penandatangan |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | jabatan_penandatangan | tb_kerjasama_penggiat | jabatan_penandatangan | langsung |) Tj
+T*
+(Jabatan penandatangan |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | nama_pj | tb_kerjasama_penggiat | nama_pj | langsung | Nama penanggung jawab |) Tj
+T*
+(| dbsikerma.tb_kerjasama_penggiat | jabatan_pj | tb_kerjasama_penggiat | jabatan_pj | langsung | Jabatan penanggung) Tj
+T*
+(jawab |) Tj
+T*
+(| kerjasama.mou | cp | tb_kerjasama_penggiat | nama_pj | cadangan | Contact person dari MOU |) Tj
+T*
+(| kerjasama.mou | jab_cp | tb_kerjasama_penggiat | jabatan_pj | cadangan | Jabatan contact person |) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 3583 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+() Tj
+T*
+(12.4 Termin Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama | bulan_termin1 | tb_kerjasama_termin | bulan | split | Menjadi termin_ke 1 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | tahun_termin1 | tb_kerjasama_termin | tahun | split | Menjadi termin_ke 1 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | anggaran_termin1 | tb_kerjasama_termin | anggaran | split | Menjadi termin_ke 1 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | bulan_termin2 | tb_kerjasama_termin | bulan | split | Menjadi termin_ke 2 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | tahun_termin2 | tb_kerjasama_termin | tahun | split | Menjadi termin_ke 2 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | anggaran_termin2 | tb_kerjasama_termin | anggaran | split | Menjadi termin_ke 2 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | bulan_termin3 | tb_kerjasama_termin | bulan | split | Menjadi termin_ke 3 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | tahun_termin3 | tb_kerjasama_termin | tahun | split | Menjadi termin_ke 3 |) Tj
+T*
+(| dbsikerma.tb_kerjasama | anggaran_termin3 | tb_kerjasama_termin | anggaran | split | Menjadi termin_ke 3 |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.5 Lampiran Kerja Sama) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kerjasama | file_dokumen | tb_kerjasama_lampiran | file_path | split | Lampiran dokumen utama |) Tj
+T*
+(| dbsikerma.tb_kerjasama | file_kontrak | tb_kerjasama_lampiran | file_path | split | Lampiran kontrak |) Tj
+T*
+(| dbsikerma.tb_kerjasama | file_kak | tb_kerjasama_lampiran | file_path | split | Lampiran KAK |) Tj
+T*
+(| dbsikerma.tb_kerjasama | file_rab | tb_kerjasama_lampiran | file_path | split | Lampiran RAB |) Tj
+T*
+(| dbsikerma.tb_kerjasama | link_dokumen | tb_kerjasama_lampiran | link_url | split | Link dokumen |) Tj
+T*
+(| Sistem baru | - | tb_kerjasama_lampiran | uploaded_by | input_baru | User yang upload |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13. Mapping Kegiatan) Tj
+T*
+(--------------------) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_kegiatan | id_kegiatan | tb_kegiatan | legacy_id | referensi | ID kegiatan lama |) Tj
+T*
+(| dbsikerma.tb_kegiatan | id_kerjasama | tb_kegiatan | id_kerjasama | referensi | Relasi kerja sama |) Tj
+T*
+(| dbsikerma.tb_kegiatan | id_bentuk_kegiatan | tb_kegiatan | id_bentuk_kegiatan | referensi | Bentuk kegiatan |) Tj
+T*
+(| dbsikerma.tb_kegiatan | id_unit | tb_kegiatan | id_unit_kerja | referensi | Unit kerja |) Tj
+T*
+(| dbsikerma.tb_kegiatan | judul_kegiatan | tb_kegiatan | judul_kegiatan | langsung | Judul kegiatan |) Tj
+T*
+(| dbsikerma.tb_kegiatan | tgl_kegiatan | tb_kegiatan | tgl_kegiatan | langsung | Tanggal kegiatan |) Tj
+T*
+(| dbsikerma.tb_kegiatan | jumlah_anggaran | tb_kegiatan | jumlah_anggaran | langsung | Anggaran kegiatan |) Tj
+T*
+(| dbsikerma.tb_kegiatan | status_validasi | tb_kegiatan | status_validasi | langsung | Status validasi |) Tj
+T*
+(| dbsikerma.tb_kegiatan | file_laporan | tb_kegiatan_lampiran | file_path | split | Lampiran laporan kegiatan |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(14. Mapping Pencairan) Tj
+T*
+(---------------------) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_pencairan | id_pencairan | tb_pencairan | legacy_id | referensi | ID pencairan lama |) Tj
+T*
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 3571 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(| dbsikerma.tb_pencairan | id_unit | tb_pencairan | id_unit_kerja | referensi | Unit kerja |) Tj
+T*
+(| dbsikerma.tb_pencairan | id_kerjasama | tb_pencairan | id_kerjasama | referensi | Relasi kerja sama |) Tj
+T*
+(| dbsikerma.tb_pencairan | penanggungjawab | tb_pencairan | penanggung_jawab | langsung | Penanggung jawab |) Tj
+T*
+(| dbsikerma.tb_pencairan | jml_trf_mitra | tb_pencairan | jml_trf_mitra | langsung | Jumlah transfer mitra |) Tj
+T*
+(| dbsikerma.tb_pencairan | jml_dicairkan | tb_pencairan | jml_dicairkan | langsung | Jumlah dicairkan |) Tj
+T*
+(| dbsikerma.tb_pencairan | status | tb_pencairan | status | langsung | Status pencairan |) Tj
+T*
+(| dbsikerma.tb_pencairan | surat_pengajuan | tb_pencairan_dokumen | file_path | split | Dokumen surat pengajuan |) Tj
+T*
+(| dbsikerma.tb_pencairan | sptjm | tb_pencairan_dokumen | file_path | split | Dokumen SPTJM |) Tj
+T*
+(| dbsikerma.tb_pencairan | bukti_trf | tb_pencairan_dokumen | file_path | split | Bukti transfer |) Tj
+T*
+(| dbsikerma.tb_pencairan | buku_rekening | tb_pencairan_dokumen | file_path | split | Buku rekening |) Tj
+T*
+(| dbsikerma.tb_pencairan | rab | tb_pencairan_dokumen | file_path | split | RAB |) Tj
+T*
+(| dbsikerma.tb_pencairan | laporan | tb_pencairan_dokumen | file_path | split | Laporan |) Tj
+T*
+(| dbsikerma.tb_pencairan | no_sp2d | tb_pencairan_dokumen | nomor_dokumen | split | Nomor SP2D |) Tj
+T*
+(| dbsikerma.tb_pencairan | tgl_sp2d | tb_pencairan_dokumen | tanggal_dokumen | split | Tanggal SP2D |) Tj
+T*
+(| dbsikerma.tb_pencairan | no_spp | tb_pencairan_dokumen | nomor_dokumen | split | Nomor SPP |) Tj
+T*
+(| dbsikerma.tb_pencairan | tgl_spp | tb_pencairan_dokumen | tanggal_dokumen | split | Tanggal SPP |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(15. Mapping Target) Tj
+T*
+(------------------) Tj
+T*
+() Tj
+T*
+(Tabel target lama menyimpan beberapa jenis target dalam kolom berbeda. Pada rancangan PostgreSQL, data ini lebih baik) Tj
+T*
+(dinormalisasi menjadi tb_target dan tb_target_detail.) Tj
+T*
+() Tj
+T*
+(| Sumber | Kolom Sumber | Target PostgreSQL | Kolom Target | Jenis | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| dbsikerma.tb_target | id | tb_target | legacy_id | referensi | ID target lama |) Tj
+T*
+(| dbsikerma.tb_target | id_unit | tb_target | id_unit_kerja | referensi | Unit kerja |) Tj
+T*
+(| dbsikerma.tb_target | tahun | tb_target | tahun | langsung | Tahun target |) Tj
+T*
+(| dbsikerma.tb_target | status | tb_target | status | langsung | Status target |) Tj
+T*
+(| dbsikerma.tb_target | create_by | tb_target | created_by | referensi | Pembuat target |) Tj
+T*
+(| dbsikerma.tb_target | mou | tb_target_detail | nilai_target | split | Kategori target MOU |) Tj
+T*
+(| dbsikerma.tb_target | moa | tb_target_detail | nilai_target | split | Kategori target MOA |) Tj
+T*
+(| dbsikerma.tb_target | ia | tb_target_detail | nilai_target | split | Kategori target IA |) Tj
+T*
+(| dbsikerma.tb_target | aktif | tb_target_detail | nilai_target | split | Kategori aktif |) Tj
+T*
+(| dbsikerma.tb_target | kadaluarsa | tb_target_detail | nilai_target | split | Kategori kadaluarsa |) Tj
+T*
+(| dbsikerma.tb_target | perpanjangan | tb_target_detail | nilai_target | split | Kategori perpanjangan |) Tj
+T*
+(| dbsikerma.tb_target | tidak_aktif | tb_target_detail | nilai_target | split | Kategori tidak aktif |) Tj
+T*
+() Tj
+T*
+(Kategori target yang perlu dibuat di tb_target_kategori:) Tj
+T*
+() Tj
+T*
+(- MOU.) Tj
+T*
+(- MOA.) Tj
+T*
+(- IA.) Tj
+T*
+(- Aktif.) Tj
+T*
+(- Kadaluarsa.) Tj
+T*
+(- Perpanjangan.) Tj
+T*
+(- Tidak Aktif.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 2551 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(16. Mapping PostgreSQL Ke SQL Server Final) Tj
+T*
+(------------------------------------------) Tj
+T*
+() Tj
+T*
+(Saat data di PostgreSQL sudah approved, Laravel mengirim data final ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(16.1 Mapping Kerja Sama Final) Tj
+T*
+() Tj
+T*
+(| Sumber PostgreSQL | Target SQL Server | Keterangan |) Tj
+T*
+(|---|---|---|) Tj
+T*
+(| tb_kerjasama.sqlserver_reference_id | kerjasama.mou.id_mou | Dipakai untuk update jika data sudah ada |) Tj
+T*
+(| tb_kerjasama.nomor_dokumen | kerjasama.mou.sk_mou | Nomor dokumen |) Tj
+T*
+(| tb_kerjasama.judul_kerjasama | kerjasama.mou.judul_mou | Judul MOU |) Tj
+T*
+(| tb_kerjasama.deskripsi | kerjasama.mou.uraian_mou | Uraian |) Tj
+T*
+(| tb_kerjasama.tgl_awal | kerjasama.mou.tgl_mulai | Tanggal mulai |) Tj
+T*
+(| tb_kerjasama.tgl_berakhir | kerjasama.mou.tgl_selesai | Tanggal selesai |) Tj
+T*
+(| tb_kerjasama.id_jenis_dokumen | kerjasama.mou.id_jenis_dokumen | Jenis dokumen |) Tj
+T*
+(| tb_kerjasama.created_at | kerjasama.mou.create_date | Tanggal dibuat |) Tj
+T*
+(| tb_kerjasama.updated_at | kerjasama.mou.last_update | Tanggal diperbarui |) Tj
+T*
+(| tb_kerjasama.id_status_kerjasama | kerjasama.sms_kerjasama.id_stat_kerjasama | Status kerja sama |) Tj
+T*
+(| tb_kerjasama.id_sumber_dana | kerjasama.sms_kerjasama.id_sumber_dana | Sumber dana |) Tj
+T*
+(| tb_kerjasama.anggaran | kerjasama.sms_kerjasama.besaran_kerjasama | Nilai kerja sama |) Tj
+T*
+(| tb_kerjasama_bentuk.id_bentuk_kegiatan | kerjasama.sms_kerjasama.id_bntk_giat_kerjasama | Bentuk kegiatan |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(16.2 Aturan Sinkronisasi) Tj
+T*
+() Tj
+T*
+(Aturan yang disarankan:) Tj
+T*
+() Tj
+T*
+(1. Data di PostgreSQL harus berstatus approved sebelum dikirim ke SQL Server.) Tj
+T*
+(2. Jika data baru, Laravel membuat record baru di SQL Server.) Tj
+T*
+(3. Jika data lama, Laravel melakukan update berdasarkan sqlserver_reference_id.) Tj
+T*
+(4. Jika sinkronisasi berhasil, sync_status di PostgreSQL menjadi synced.) Tj
+T*
+(5. Jika gagal, sync_status menjadi failed dan sync_error diisi pesan error.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(17. Rekomendasi Tambahan Untuk ERD PostgreSQL) Tj
+T*
+(---------------------------------------------) Tj
+T*
+() Tj
+T*
+(Agar sesuai dengan konsep PostgreSQL sebagai database kerja CRUD, tabel transaksi utama sebaiknya memiliki kolom) Tj
+T*
+(tambahan:) Tj
+T*
+() Tj
+T*
+(- legacy_id.) Tj
+T*
+(- legacy_table.) Tj
+T*
+(- sqlserver_reference_id.) Tj
+T*
+(- source_last_sync.) Tj
+T*
+(- crud_status.) Tj
+T*
+(- sync_status.) Tj
+T*
+(- synced_at.) Tj
+T*
+(- sync_error.) Tj
+T*
+ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 1053 >>
+stream
+BT
+/F1 7.5 Tf
+36 560 Td
+10 TL
+(- created_by.) Tj
+T*
+(- updated_by.) Tj
+T*
+() Tj
+T*
+(Tabel yang perlu memiliki atribut tersebut:) Tj
+T*
+() Tj
+T*
+(- tb_kerjasama.) Tj
+T*
+(- tb_kerjasama_usulan.) Tj
+T*
+(- tb_mitra.) Tj
+T*
+(- tb_kegiatan.) Tj
+T*
+(- tb_pencairan.) Tj
+T*
+(- tb_target.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(18. Kesimpulan) Tj
+T*
+(--------------) Tj
+T*
+() Tj
+T*
+(Table mapping SIKERMA harus mengikuti posisi sistem terbaru:) Tj
+T*
+() Tj
+T*
+(- dbsikerma.sql adalah sumber historis database lama.) Tj
+T*
+(- SQL Server adalah hasil penyederhanaan sekaligus penyimpanan final.) Tj
+T*
+(- PostgreSQL adalah database kerja CRUD lokal.) Tj
+T*
+(- User berasal dari SSO ID Unila dan terhubung ke unit kerja.) Tj
+T*
+(- Data baru diproses di PostgreSQL, lalu dikirim ke SQL Server setelah final.) Tj
+T*
+() Tj
+T*
+(Dengan mapping ini, rancangan ERD PostgreSQL dapat disusun lebih tepat karena tidak hanya menyalin database lama,) Tj
+T*
+(tetapi menyesuaikan fungsi PostgreSQL sebagai database proses aplikasi SIKERMA lokal sebelum digabung ke MyUnila.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000199 00000 n 
+0000000372 00000 n 
+0000002750 00000 n 
+0000002923 00000 n 
+0000004824 00000 n 
+0000004997 00000 n 
+0000006460 00000 n 
+0000006634 00000 n 
+0000009277 00000 n 
+0000009452 00000 n 
+0000012390 00000 n 
+0000012565 00000 n 
+0000015582 00000 n 
+0000015757 00000 n 
+0000019982 00000 n 
+0000020157 00000 n 
+0000024119 00000 n 
+0000024294 00000 n 
+0000028061 00000 n 
+0000028236 00000 n 
+0000031872 00000 n 
+0000032047 00000 n 
+0000035671 00000 n 
+0000035846 00000 n 
+0000038450 00000 n 
+0000038625 00000 n 
+trailer
+<< /Size 29 /Root 1 0 R >>
+startxref
+39731
+%%EOF

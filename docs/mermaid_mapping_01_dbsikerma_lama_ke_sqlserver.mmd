@@ -1,0 +1,494 @@
+erDiagram
+    OLD_TB_KERJASAMA ||--o{ OLD_TB_KERJASAMA_BENTUK : memiliki_bentuk
+    OLD_TB_KERJASAMA ||--o{ OLD_TB_KERJASAMA_PENGGIAT : memiliki_penggiat
+    OLD_TB_KERJASAMA ||--o{ OLD_TB_KERJASAMA_UNIT : memiliki_unit
+    OLD_TB_KERJASAMA ||--o{ OLD_TB_KEGIATAN : memiliki_kegiatan
+    OLD_TB_KERJASAMA ||--o{ OLD_TB_PENCAIRAN : memiliki_pencairan
+    OLD_TB_UNIT_KERJA ||--o{ OLD_TB_USERS : menaungi_user
+    OLD_TB_UNIT_KERJA ||--o{ OLD_TB_TARGET : memiliki_target
+    OLD_TB_MITRA ||--o{ OLD_TB_KERJASAMA_PENGGIAT : menjadi_mitra
+    OLD_TB_STATUS_KERJASAMA ||--o{ OLD_TB_KERJASAMA : status
+    OLD_TB_SUMBER_DANA ||--o{ OLD_TB_KERJASAMA : sumber_dana
+    OLD_TB_BENTUK_KEGIATAN ||--o{ OLD_TB_KERJASAMA_BENTUK : bentuk
+    OLD_TB_BENTUK_KEGIATAN ||--o{ OLD_TB_KEGIATAN : bentuk
+    OLD_TB_SASARAN_PROGRAM ||--o{ OLD_TB_INDIKATOR : memiliki_indikator
+    OLD_TB_SASARAN_PROGRAM ||--o{ OLD_TB_KERJASAMA_BENTUK : sasaran
+    OLD_TB_INDIKATOR ||--o{ OLD_TB_KERJASAMA_BENTUK : indikator
+    OLD_TB_KLASIFIKASI_MITRA ||--o{ OLD_TB_MITRA : klasifikasi
+
+    OLD_TB_KERJASAMA ||--o{ SQL_KERJASAMA_MOU : mapped_to
+    OLD_TB_KERJASAMA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : mapped_to
+    OLD_TB_KERJASAMA_BENTUK ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : mapped_detail
+    OLD_TB_KERJASAMA_UNIT ||--o{ SQL_KERJASAMA_UNIT_MAPPING : mapped_unit
+    OLD_TB_UNIT_KERJA ||--o{ SQL_KERJASAMA_UNIT_MAPPING : mapped_unit
+    OLD_TB_MITRA ||--o{ SQL_PDRD_DUDI : mapped_mitra
+    OLD_TB_STATUS_KERJASAMA ||--o{ SQL_REF_STATUS_KERjASAMA : mapped_ref
+    OLD_TB_SUMBER_DANA ||--o{ SQL_REF_SUMBER_DANA : mapped_ref
+    OLD_TB_BENTUK_KEGIATAN ||--o{ SQL_REF_BENTUK_KEGIATAN : mapped_ref
+    OLD_TB_KLASIFIKASI_MITRA ||--o{ SQL_REF_KRITERIA_MITRA : mapped_ref
+
+    SQL_PDRD_SATUAN_PENDIDIKAN ||--o{ SQL_PDRD_SMS : memiliki_sms
+    SQL_KERJASAMA_MOU ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : memiliki_detail
+    SQL_KERJASAMA_UNIT_MAPPING ||--o{ SQL_PDRD_SMS : referensi_sms
+    SQL_PDRD_DUDI ||--o{ SQL_KERJASAMA_MOU : mitra_mou
+    SQL_REF_STATUS_KERJASAMA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : status
+    SQL_REF_SUMBER_DANA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : sumber_dana
+    SQL_REF_BENTUK_KEGIATAN ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : bentuk_kegiatan
+    SQL_REF_BIDANG_KERJASAMA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : bidang
+    SQL_REF_KRITERIA_MITRA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : kriteria_mitra
+    SQL_REF_TINGKAT_KERJASAMA ||--o{ SQL_KERJASAMA_SMS_KERJASAMA : tingkat
+
+    OLD_TB_USERS {
+        int id_user PK
+        string username
+        string full_name
+        string password
+        datetime last_activity
+        int user_status
+        string level
+        int id_unit_kerja FK
+        string foto
+    }
+
+    OLD_TB_UNIT_KERJA {
+        int id PK
+        int level
+        int id_unit_utama FK
+        string kode_unit
+        string jenjang
+        string unit
+        string nama_pendek
+        string nama_kepala
+        string nip_kepala
+        string tampilkan
+        string id_sms
+    }
+
+    OLD_UNIT_KERJA_SIMREN {
+        int id_unit PK
+        string nama_unit
+        string akronim
+    }
+
+    OLD_TB_MITRA {
+        int id PK
+        int id_klasifikasi FK
+        string nama
+        int id_country FK
+        string provinsi
+        string alamat
+        string tlp
+        string fax
+        string email
+        string npwp
+        int id_bidang_usaha FK
+        string web
+    }
+
+    OLD_TB_KLASIFIKASI_MITRA {
+        int id PK
+        string jenis
+        string klasifikasi
+        text keterangan
+        date expired_date
+        decimal bobot
+    }
+
+    OLD_TB_STATUS_KERJASAMA {
+        int id PK
+        string status
+        string keterangan
+        date expired_date
+    }
+
+    OLD_TB_SUMBER_DANA {
+        int id PK
+        string sumber_dana
+        text keterangan
+        date expired_date
+    }
+
+    OLD_TB_BENTUK_KEGIATAN {
+        int id PK
+        string bentuk_kegiatan
+        text keterangan
+        date expired_date
+    }
+
+    OLD_TB_SASARAN_PROGRAM {
+        int id PK
+        string sasaran
+        int level
+        text keterangan
+        string token
+    }
+
+    OLD_TB_INDIKATOR {
+        int id PK
+        int id_sasaran FK
+        string indikator
+        decimal volume
+        string satuan
+        text keterangan
+        string token
+    }
+
+    OLD_TB_TARGET {
+        int id PK
+        int id_unit FK
+        int tahun
+        int mou
+        int moa
+        int ia
+        int aktif
+        int kadaluarsa
+        int perpanjangan
+        int tidak_aktif
+        datetime create_at
+        int create_by
+        string status
+    }
+
+    OLD_TB_KERSAMA_USULAN {
+        int id PK
+        int id_user_pengusul FK
+        string nama_pengusul
+        string instansi_pengusul
+        string email
+        string telp
+        string unit_kerja
+        string kontak
+        string judul
+        int id_bentuk FK
+        int id_bidang FK
+        string mitra
+        string lingkup
+        int id_country FK
+        text deskripsi
+        string status
+        string file_kerjasama
+        datetime create_at
+        datetime update_at
+    }
+
+    OLD_TB_KERJASAMA {
+        int id PK
+        string hash_code
+        int id_status FK
+        date tgl_awal
+        date tgl_berakhir
+        string id_jenis_dokumen
+        int id_dasar_dokumen
+        string nomor_dokumen
+        text judul_kerjasama
+        text deskripsi
+        string skala
+        string file_dokumen
+        string file_kontrak
+        string file_kak
+        string file_rab
+        text link_dokumen
+        int id_sumber_dana FK
+        decimal anggaran
+        string nama_pj
+        string jabatan_pj
+        string verif_status
+        datetime verif_at
+        string verif_note
+        datetime create_on
+        int create_by
+        datetime update_on
+        int update_by
+    }
+
+    OLD_TB_KERJASAMA_BENTUK {
+        int id PK
+        int id_kerjasama FK
+        int id_bentuk FK
+        decimal penerimaan
+        decimal volume
+        string satuan
+        string keterangan
+        int id_sasaran FK
+        int id_indikator FK
+        string hash_code
+        datetime created_at
+        datetime updated_at
+    }
+
+    OLD_TB_KERJASAMA_PENGGIAT {
+        int id PK
+        int id_kerjasama FK
+        int id_mitra FK
+        int pihak
+        string nama_penandatangan
+        string jabatan_penandatangan
+        string nama_pj
+        string jabatan_pj
+        string email
+        string hash_code
+        datetime created_at
+        datetime updated_at
+    }
+
+    OLD_TB_KERJASAMA_UNIT {
+        int id_kerjasama FK
+        int id_unit_pelaksana FK
+        int id_unit_utama FK
+        int id_unit FK
+        int id_sub_unit FK
+    }
+
+    OLD_TB_KEGIATAN {
+        int id_kegiatan PK
+        string uniq_id
+        int id_kerjasama FK
+        int id_bentuk_kegiatan FK
+        int id_unit FK
+        text judul_kegiatan
+        date tgl_kegiatan
+        decimal jumlah_anggaran
+        text hasil_kegiatan
+        int jumlah_dosen
+        int jumlah_mahasiswa
+        string file_laporan
+        string status_validasi
+        text catatan_validasi
+        datetime created_at
+        datetime updated_at
+    }
+
+    OLD_TB_PENCAIRAN {
+        string id_pencairan PK
+        int id_unit FK
+        int id_kerjasama FK
+        decimal jml_trf_mitra
+        decimal jml_dicairkan
+        string penanggungjawab
+        decimal real_trf_mitra
+        string rek_unila
+        string cara_bayar
+        date tgl_masuk_rek
+        decimal fee
+        string surat_pengajuan
+        string sptjm
+        date tgl_trf
+        string bukti_trf
+        string buku_rekening
+        string rab
+        string laporan
+        datetime create_at
+        datetime proses_at
+        datetime finish_at
+        string status
+    }
+
+    SQL_KERJASAMA_MOU {
+        uuid id_mou PK
+        uuid id_sp FK
+        int id_akt_kerjasama FK
+        uuid id_dudi FK
+        string sk_mou
+        string judul_mou
+        string uraian_mou
+        date tgl_mulai
+        date tgl_selesai
+        string nm_dudi
+        string npwp_dudi
+        string nm_bu
+        string tel_kantor
+        string fax
+        string cp
+        string tel_cp
+        string jab_cp
+        datetime create_date
+        uuid id_creator
+        datetime last_update
+        uuid id_updater
+        int soft_delete
+        datetime last_sync
+        int id_sikerma
+        string id_jenis_dokumen
+    }
+
+    SQL_KERJASAMA_SMS_KERJASAMA {
+        uuid id_sms_kerjasama PK
+        int id_tingkat_kerjasama FK
+        int id_sumber_dana FK
+        int id_stat_kerjasama FK
+        uuid id_sms FK
+        uuid id_mou FK
+        int id_bid_kerjasama FK
+        int id_kriteria_mitra FK
+        int id_bntk_giat_kerjasama FK
+        string hsl_prod_brg
+        string hsl_prod_jasa
+        decimal omzet_barang_per_bulan
+        decimal omzet_jasa_per_bulan
+        string prestasi_penghargaan
+        string pangsa_psr_brg
+        string pangsa_psr_jasa
+        decimal besaran_kerjasama
+        datetime create_date
+        uuid id_creator
+        datetime last_update
+        uuid id_updater
+        int soft_delete
+        datetime last_sync
+    }
+
+    SQL_KERJASAMA_UNIT_MAPPING {
+        uuid id_unit_mapping PK
+        int sikerma_unit_id
+        string kode_unit
+        string jenjang
+        string unit_nama
+        string nama_pendek
+        uuid id_sms FK
+        string strategy
+        string notes
+        datetime last_check
+        datetime last_match
+        boolean soft_delete
+        datetime create_date
+        datetime last_update
+    }
+
+    SQL_PDRD_DUDI {
+        uuid id_dudi PK
+        string jln
+        int rt
+        int rw
+        string nm_dsn
+        string ds_kel
+        string kode_pos
+        string nm_lemb
+        decimal lintang
+        decimal bujur
+        string no_tel
+        string no_fax
+        string email
+        string website
+        string npwp
+        string nm_wp
+        string id_wil
+        string id_bu
+        datetime create_date
+        uuid id_creator
+        datetime last_update
+        uuid id_updater
+        int soft_delete
+        datetime last_sync
+        int id_sikerma
+    }
+
+    SQL_PDRD_SATUAN_PENDIDIKAN {
+        uuid id_sp PK
+        string nm_lemb
+        string nss
+        string npsn
+        string nm_singkat
+        string jln
+        string no_tel
+        string email
+        string website
+        string stat_sp
+        string kode_snpmb
+        string id_wil
+        datetime create_date
+        datetime last_update
+        int soft_delete
+        datetime last_sync
+    }
+
+    SQL_PDRD_SMS {
+        uuid id_sms PK
+        uuid id_fak_unila
+        uuid id_jur_unila
+        string id_jur
+        int id_jenj_didik
+        string nm_lemb
+        string kode_prodi
+        string singkatan
+        string email
+        string website
+        uuid id_sp FK
+        uuid id_induk_sms FK
+        datetime create_date
+        datetime last_update
+        int soft_delete
+        datetime last_sync
+    }
+
+    SQL_REF_STATUS_KERJASAMA {
+        int id_stat_kerjasama PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_stat_kerjasama
+        string ket
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }
+
+    SQL_REF_SUMBER_DANA {
+        int id_sumber_dana PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_sumber_dana
+        int u_blockgrant
+        int u_beasiswa
+        int u_lit
+        int u_unit_usaha
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }
+
+    SQL_REF_BENTUK_KEGIATAN {
+        int id_bntk_giat_kerjasama PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_bntk_giat_kerjasama
+        string ket
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }
+
+    SQL_REF_BIDANG_KERJASAMA {
+        int id_bid_kerjasama PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_bid_kerjasama
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }
+
+    SQL_REF_KRITERIA_MITRA {
+        int id_kriteria_mitra PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_kriteria_mitra
+        string ket
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }
+
+    SQL_REF_TINGKAT_KERJASAMA {
+        int id_tingkat_kerjasama PK
+        int a_ref_pddikti
+        int a_ref_unila
+        string nm_tingkat_kerjasama
+        datetime create_date
+        datetime last_update
+        datetime expired_date
+        datetime last_sync
+    }

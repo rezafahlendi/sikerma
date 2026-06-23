@@ -1,0 +1,128 @@
+flowchart LR
+    SSO["MyUnila / SSO ID Unila"]
+    MYSQL["dbsikerma.sql<br/>Database Lama SIKERMA"]
+    SQLREF["SQL Server<br/>Hasil Penarikan dan Referensi"]
+    PG["PostgreSQL Lokal<br/>Database Kerja CRUD"]
+    SQLFINAL["SQL Server Final<br/>Penyimpanan Resmi SIKERMA"]
+
+    SSO_USERS["SSO User<br/>id_pengguna<br/>sso_id<br/>email<br/>name"]
+    SSO_UNIT["Master Unit Unila<br/>8 Fakultas<br/>3 UPA<br/>7 Biro<br/>1 Pascasarjana"]
+
+    MY_USERS["tb_users lama<br/>username<br/>full_name<br/>level<br/>id_unit_kerja"]
+    MY_UNIT["tb_unit_kerja lama<br/>id<br/>kode_unit<br/>unit<br/>nama_pendek"]
+    MY_MITRA["tb_mitra lama<br/>nama<br/>email<br/>npwp<br/>alamat<br/>tlp<br/>web"]
+    MY_KERJASAMA["tb_kerjasama lama<br/>nomor_dokumen<br/>judul_kerjasama<br/>tgl_awal<br/>tgl_berakhir<br/>anggaran"]
+    MY_USULAN["tb_kersama_usulan lama<br/>pengusul<br/>judul<br/>mitra<br/>status<br/>deskripsi"]
+    MY_BENTUK["tb_kerjasama_bentuk lama<br/>bentuk<br/>sasaran<br/>indikator<br/>penerimaan"]
+    MY_KEGIATAN["tb_kegiatan lama<br/>judul_kegiatan<br/>tgl_kegiatan<br/>jumlah_anggaran"]
+    MY_PENCAIRAN["tb_pencairan lama<br/>jumlah_transfer<br/>jumlah_dicairkan<br/>status"]
+    MY_TARGET["tb_target lama<br/>tahun<br/>mou<br/>moa<br/>ia<br/>aktif"]
+
+    SQL_MOU["kerjasama.mou<br/>id_mou<br/>sk_mou<br/>judul_mou<br/>tgl_mulai<br/>tgl_selesai"]
+    SQL_SMSKER["kerjasama.sms_kerjasama<br/>id_mou<br/>id_sms<br/>id_status<br/>id_sumber_dana<br/>besaran_kerjasama"]
+    SQL_UNIT["kerjasama.unit_mapping<br/>sikerma_unit_id<br/>kode_unit<br/>unit_nama"]
+    SQL_DUDI["pdrd.dudi<br/>id_dudi<br/>nm_lemb<br/>email<br/>npwp<br/>alamat"]
+    SQL_REF["ref tables<br/>status<br/>sumber_dana<br/>bentuk_kegiatan<br/>bidang<br/>kriteria_mitra"]
+
+    PG_USERS["tb_users<br/>myunila_id_pengguna<br/>sso_id<br/>email<br/>name<br/>id_unit_kerja<br/>role_id"]
+    PG_ROLE["tb_role<br/>code<br/>name<br/>description"]
+    PG_UNIT["tb_unit_kerja<br/>kode_unit<br/>nama_unit<br/>nama_pendek<br/>legacy_id<br/>sqlserver_reference_id"]
+    PG_MITRA["tb_mitra<br/>nama<br/>email<br/>npwp<br/>alamat<br/>provinsi<br/>tlp<br/>web"]
+    PG_REF["Master Referensi PostgreSQL<br/>tb_status_kerjasama<br/>tb_sumber_dana<br/>tb_bentuk_kegiatan<br/>tb_bidang_usaha<br/>tb_klasifikasi_mitra"]
+    PG_USULAN["tb_kerjasama_usulan<br/>pengusul<br/>unit_kerja<br/>mitra<br/>judul<br/>status_usulan"]
+    PG_KERJASAMA["tb_kerjasama<br/>nomor_dokumen<br/>judul_kerjasama<br/>tgl_awal<br/>tgl_berakhir<br/>anggaran<br/>crud_status<br/>sync_status"]
+    PG_DETAIL["Detail Kerja Sama<br/>tb_kerjasama_bentuk<br/>tb_kerjasama_anggota<br/>tb_kerjasama_penggiat<br/>tb_kerjasama_lampiran<br/>tb_kerjasama_termin"]
+    PG_KEGIATAN["tb_kegiatan<br/>judul_kegiatan<br/>tgl_kegiatan<br/>jumlah_anggaran<br/>status_validasi"]
+    PG_PENCAIRAN["tb_pencairan<br/>penanggung_jawab<br/>jml_trf_mitra<br/>jml_dicairkan<br/>status"]
+    PG_TARGET["tb_target dan tb_target_detail<br/>tahun<br/>kategori<br/>nilai_target<br/>nilai_realisasi"]
+    PG_LOG["tb_user_acces_logs<br/>sso_id<br/>ip_address<br/>login_at"]
+
+    FINAL_MOU["kerjasama.mou final"]
+    FINAL_SMSKER["kerjasama.sms_kerjasama final"]
+    FINAL_DUDI["pdrd.dudi final"]
+    FINAL_REF["ref final"]
+
+    SSO --> SSO_USERS
+    SSO --> SSO_UNIT
+    MYSQL --> MY_USERS
+    MYSQL --> MY_UNIT
+    MYSQL --> MY_MITRA
+    MYSQL --> MY_KERJASAMA
+    MYSQL --> MY_USULAN
+    MYSQL --> MY_BENTUK
+    MYSQL --> MY_KEGIATAN
+    MYSQL --> MY_PENCAIRAN
+    MYSQL --> MY_TARGET
+
+    SQLREF --> SQL_MOU
+    SQLREF --> SQL_SMSKER
+    SQLREF --> SQL_UNIT
+    SQLREF --> SQL_DUDI
+    SQLREF --> SQL_REF
+
+    PG --> PG_USERS
+    PG --> PG_ROLE
+    PG --> PG_UNIT
+    PG --> PG_MITRA
+    PG --> PG_REF
+    PG --> PG_USULAN
+    PG --> PG_KERJASAMA
+    PG --> PG_DETAIL
+    PG --> PG_KEGIATAN
+    PG --> PG_PENCAIRAN
+    PG --> PG_TARGET
+    PG --> PG_LOG
+
+    SQLFINAL --> FINAL_MOU
+    SQLFINAL --> FINAL_SMSKER
+    SQLFINAL --> FINAL_DUDI
+    SQLFINAL --> FINAL_REF
+
+    SSO_USERS -->|"sso_id, email, name"| PG_USERS
+    SSO_UNIT -->|"unit resmi Unila"| PG_UNIT
+    PG_ROLE -->|"role_id"| PG_USERS
+    PG_UNIT -->|"id_unit_kerja"| PG_USERS
+    PG_USERS -->|"login log"| PG_LOG
+
+    MY_UNIT -->|"kode_unit, unit, nama_pendek"| PG_UNIT
+    SQL_UNIT -->|"sikerma_unit_id, kode_unit, unit_nama"| PG_UNIT
+
+    MY_MITRA -->|"nama, email, npwp, alamat, tlp, web"| PG_MITRA
+    SQL_DUDI -->|"id_dudi, nm_lemb, email, npwp, alamat"| PG_MITRA
+
+    SQL_REF -->|"status, dana, bentuk, bidang, klasifikasi"| PG_REF
+
+    MY_USULAN -->|"judul, pengusul, status, deskripsi"| PG_USULAN
+    PG_USERS -->|"id_user"| PG_USULAN
+    PG_UNIT -->|"id_unit_kerja"| PG_USULAN
+    PG_MITRA -->|"id_mitra"| PG_USULAN
+
+    MY_KERJASAMA -->|"nomor, judul, tanggal, anggaran"| PG_KERJASAMA
+    SQL_MOU -->|"id_mou, sk_mou, judul_mou, tanggal"| PG_KERJASAMA
+    SQL_SMSKER -->|"status, sumber dana, nilai"| PG_KERJASAMA
+    PG_REF -->|"referensi"| PG_KERJASAMA
+    PG_USERS -->|"created_by"| PG_KERJASAMA
+    PG_UNIT -->|"pemilik data"| PG_KERJASAMA
+    PG_USULAN -->|"approved"| PG_KERJASAMA
+
+    MY_BENTUK -->|"bentuk, sasaran, indikator, penerimaan"| PG_DETAIL
+    PG_KERJASAMA -->|"id_kerjasama"| PG_DETAIL
+
+    MY_KEGIATAN -->|"data kegiatan"| PG_KEGIATAN
+    PG_KERJASAMA -->|"id_kerjasama"| PG_KEGIATAN
+    PG_UNIT -->|"id_unit_kerja"| PG_KEGIATAN
+
+    MY_PENCAIRAN -->|"data pencairan"| PG_PENCAIRAN
+    PG_KERJASAMA -->|"id_kerjasama"| PG_PENCAIRAN
+    PG_UNIT -->|"id_unit_kerja"| PG_PENCAIRAN
+
+    MY_TARGET -->|"mou, moa, ia, aktif"| PG_TARGET
+    PG_UNIT -->|"id_unit_kerja"| PG_TARGET
+
+    PG_KERJASAMA -->|"approved dan sync_status pending"| FINAL_MOU
+    PG_KERJASAMA -->|"status, dana, nilai"| FINAL_SMSKER
+    PG_DETAIL -->|"bentuk dan anggota"| FINAL_SMSKER
+    PG_MITRA -->|"mitra baru atau update"| FINAL_DUDI
+    PG_REF -->|"referensi"| FINAL_REF
+
+    FINAL_MOU -->|"sync_status synced atau failed"| PG_KERJASAMA

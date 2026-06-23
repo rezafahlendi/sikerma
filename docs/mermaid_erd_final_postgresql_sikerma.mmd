@@ -1,0 +1,403 @@
+erDiagram
+    TB_ROLE ||--o{ TB_USERS : memiliki
+    TB_UNIT_KERJA ||--o{ TB_UNIT_KERJA : parent_unit
+    TB_UNIT_KERJA ||--o{ TB_USERS : menaungi
+    TB_USERS ||--o{ TB_USER_ACCESS_LOGS : mencatat
+    TB_UNIT_KERJA ||--o{ TB_UNIT_KERJA_SIMREN : memiliki_simren
+
+    TB_COUNTRY ||--o{ TB_MITRA : negara
+    TB_KLASIFIKASI_MITRA ||--o{ TB_MITRA : klasifikasi
+    TB_BIDANG_USAHA ||--o{ TB_MITRA : bidang_usaha
+
+    TB_USERS ||--o{ TB_KERJASAMA_USULAN : mengusulkan
+    TB_UNIT_KERJA ||--o{ TB_KERJASAMA_USULAN : unit_pengusul
+    TB_MITRA ||--o{ TB_KERJASAMA_USULAN : mitra_usulan
+    TB_COUNTRY ||--o{ TB_KERJASAMA_USULAN : negara_usulan
+    TB_BENTUK_KEGIATAN ||--o{ TB_KERJASAMA_USULAN : bentuk_usulan
+    TB_BIDANG_USAHA ||--o{ TB_KERJASAMA_USULAN : bidang_usulan
+
+    TB_STATUS_KERJASAMA ||--o{ TB_KERJASAMA : status
+    TB_JENIS_DOKUMEN ||--o{ TB_KERJASAMA : jenis_dokumen
+    TB_SUMBER_DANA ||--o{ TB_KERJASAMA : sumber_dana
+    TB_UNIT_KERJA ||--o{ TB_KERJASAMA : pemilik_data
+    TB_USERS ||--o{ TB_KERJASAMA : pembuat_data
+    TB_KERJASAMA_USULAN ||--o{ TB_KERJASAMA : hasil_approval
+
+    TB_KERJASAMA ||--o{ TB_KERJASAMA_BENTUK : memiliki_bentuk
+    TB_BENTUK_KEGIATAN ||--o{ TB_KERJASAMA_BENTUK : bentuk
+    TB_SASARAN_PROGRAM ||--o{ TB_KERJASAMA_BENTUK : sasaran
+    TB_INDIKATOR ||--o{ TB_KERJASAMA_BENTUK : indikator
+    TB_SASARAN_PROGRAM ||--o{ TB_INDIKATOR : memiliki_indikator
+
+    TB_KERJASAMA ||--o{ TB_KERJASAMA_ANGGOTA : memiliki_anggota
+    TB_UNIT_KERJA ||--o{ TB_KERJASAMA_ANGGOTA : unit_anggota
+
+    TB_KERJASAMA ||--o{ TB_KERJASAMA_PENGGIAT : memiliki_penggiat
+    TB_MITRA ||--o{ TB_KERJASAMA_PENGGIAT : mitra_penggiat
+
+    TB_KERJASAMA ||--o{ TB_KERJASAMA_LAMPIRAN : memiliki_lampiran
+    TB_USERS ||--o{ TB_KERJASAMA_LAMPIRAN : pengunggah
+    TB_KERJASAMA ||--o{ TB_KERJASAMA_TERMIN : memiliki_termin
+
+    TB_KERJASAMA ||--o{ TB_KEGIATAN : memiliki_kegiatan
+    TB_BENTUK_KEGIATAN ||--o{ TB_KEGIATAN : bentuk_kegiatan
+    TB_UNIT_KERJA ||--o{ TB_KEGIATAN : unit_kegiatan
+    TB_KEGIATAN ||--o{ TB_KEGIATAN_LAMPIRAN : memiliki_lampiran
+
+    TB_UNIT_KERJA ||--o{ TB_TARGET : memiliki_target
+    TB_USERS ||--o{ TB_TARGET : membuat_target
+    TB_TARGET ||--o{ TB_TARGET_DETAIL : memiliki_detail
+    TB_TARGET_KATEGORI ||--o{ TB_TARGET_DETAIL : kategori_target
+
+    TB_UNIT_KERJA ||--o{ TB_PENCAIRAN : unit_pencairan
+    TB_KERJASAMA ||--o{ TB_PENCAIRAN : memiliki_pencairan
+    TB_PENCAIRAN ||--o{ TB_PENCAIRAN_DOKUMEN : memiliki_dokumen
+
+    TB_ROLE {
+        uuid id_role PK
+        varchar code
+        varchar name
+        text description
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_USERS {
+        uuid id_users PK
+        uuid myunila_id_pengguna
+        varchar sso_id
+        varchar email
+        varchar name
+        uuid id_unit_kerja FK
+        uuid role_id FK
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_USER_ACCESS_LOGS {
+        uuid id_user_access_log PK
+        uuid id_users FK
+        varchar sso_id
+        varchar ip_address
+        timestamp login_at
+        varchar source
+        timestamp created_at
+    }
+
+    TB_UNIT_KERJA {
+        uuid id_unit_kerja PK
+        uuid id_unit_parent FK
+        varchar kode_unit
+        varchar nama_unit
+        varchar nama_pendek
+        varchar jenis_unit
+        varchar legacy_id
+        varchar legacy_table
+        uuid sqlserver_reference_id
+        timestamp source_last_sync
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_UNIT_KERJA_SIMREN {
+        uuid id_unit_kerja_simren PK
+        uuid id_unit_kerja FK
+        varchar nama_unit
+        varchar akronim
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_COUNTRY {
+        uuid id_country PK
+        varchar country_name
+        varchar code1
+        varchar code2
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_STATUS_KERJASAMA {
+        uuid id_status_kerjasama PK
+        varchar status
+        boolean is_active
+        varchar legacy_id
+        int sqlserver_reference_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_SUMBER_DANA {
+        uuid id_sumber_dana PK
+        varchar nama_sumber_dana
+        boolean is_active
+        varchar legacy_id
+        int sqlserver_reference_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_BENTUK_KEGIATAN {
+        uuid id_bentuk_kegiatan PK
+        varchar nama_bentuk_kegiatan
+        boolean is_active
+        varchar legacy_id
+        int sqlserver_reference_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_JENIS_DOKUMEN {
+        uuid id_jenis_dokumen PK
+        varchar nama
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_BIDANG_USAHA {
+        uuid id_bidang_usaha PK
+        varchar nama_bidang_usaha
+        boolean is_active
+        varchar legacy_id
+        int sqlserver_reference_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KLASIFIKASI_MITRA {
+        uuid id_klasifikasi_mitra PK
+        varchar jenis
+        varchar klasifikasi
+        decimal bobot
+        varchar legacy_id
+        int sqlserver_reference_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_MITRA {
+        uuid id_mitra PK
+        uuid id_klasifikasi_mitra FK
+        uuid id_country FK
+        uuid id_bidang_usaha FK
+        varchar nama
+        varchar email
+        varchar npwp
+        text alamat
+        varchar provinsi
+        varchar tlp
+        varchar web
+        varchar legacy_id
+        uuid sqlserver_reference_id
+        varchar sync_status
+        timestamp synced_at
+        text sync_error
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_USULAN {
+        uuid id_kerjasama_usulan PK
+        uuid id_user FK
+        uuid id_unit_kerja FK
+        uuid id_mitra FK
+        uuid id_country FK
+        uuid id_bentuk_kegiatan FK
+        uuid id_bidang_usaha FK
+        varchar judul
+        varchar status_usulan
+        varchar nama_usulan
+        varchar email_pengusul
+        text deskripsi
+        varchar crud_status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA {
+        uuid id_kerjasama PK
+        varchar legacy_id
+        varchar legacy_table
+        uuid sqlserver_reference_id
+        timestamp source_last_sync
+        uuid id_status_kerjasama FK
+        uuid id_jenis_dokumen FK
+        uuid id_kerjasama_usulan FK
+        uuid id_sumber_dana FK
+        uuid id_unit_kerja FK
+        uuid id_users FK
+        varchar nomor_dokumen
+        text judul_kerjasama
+        date tgl_awal
+        date tgl_berakhir
+        decimal anggaran
+        varchar verif_status
+        text deskripsi
+        timestamp verif_at
+        text verif_note
+        varchar crud_status
+        varchar sync_status
+        timestamp synced_at
+        text sync_error
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_SASARAN_PROGRAM {
+        uuid id_sasaran_program PK
+        varchar sasaran
+        int level
+        varchar legacy_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_INDIKATOR {
+        uuid id_indikator PK
+        uuid id_sasaran_program FK
+        varchar indikator
+        decimal default_volume
+        varchar default_satuan
+        varchar legacy_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_BENTUK {
+        uuid id_kerjasama_bentuk PK
+        uuid id_kerjasama FK
+        uuid id_bentuk_kegiatan FK
+        uuid id_sasaran_program FK
+        uuid id_indikator FK
+        decimal penerimaan
+        decimal volume
+        varchar satuan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_ANGGOTA {
+        uuid id_kerjasama_anggota PK
+        uuid id_kerjasama FK
+        varchar tipe_anggota
+        varchar nama
+        varchar nomor_identitas
+        uuid id_unit_kerja FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_PENGGIAT {
+        uuid id_kerjasama_penggiat PK
+        uuid id_kerjasama FK
+        uuid id_mitra FK
+        varchar pihak
+        varchar nama_penandatangan
+        varchar jabatan_penandatangan
+        varchar nama_pj
+        varchar jabatan_pj
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_LAMPIRAN {
+        uuid id_kerjasama_lampiran PK
+        uuid id_kerjasama FK
+        varchar jenis_lampiran
+        varchar file_path
+        text link_url
+        uuid uploaded_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KERJASAMA_TERMIN {
+        uuid id_kerjasama_termin PK
+        uuid id_kerjasama FK
+        int termin_ke
+        int bulan
+        int tahun
+        decimal anggaran
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KEGIATAN {
+        uuid id_kegiatan PK
+        uuid id_kerjasama FK
+        uuid id_bentuk_kegiatan FK
+        uuid id_unit_kerja FK
+        text judul_kegiatan
+        date tgl_kegiatan
+        decimal jumlah_anggaran
+        varchar status_validasi
+        varchar sync_status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_KEGIATAN_LAMPIRAN {
+        uuid id_kegiatan_lampiran PK
+        uuid id_kegiatan FK
+        varchar jenis_lampiran
+        varchar file_path
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_TARGET_KATEGORI {
+        uuid id_target_kategori PK
+        varchar nama
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_TARGET {
+        uuid id_target PK
+        uuid id_unit_kerja FK
+        int tahun
+        varchar status
+        uuid created_by FK
+        varchar legacy_id
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_TARGET_DETAIL {
+        uuid id_target_detail PK
+        uuid id_target FK
+        uuid id_target_kategori FK
+        int nilai_target
+        int nilai_realisasi
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_PENCAIRAN {
+        uuid id_pencairan PK
+        uuid id_unit_kerja FK
+        uuid id_kerjasama FK
+        varchar penanggung_jawab
+        decimal jml_trf_mitra
+        decimal jml_dicairkan
+        varchar status
+        varchar sync_status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TB_PENCAIRAN_DOKUMEN {
+        uuid id_pencairan_dokumen PK
+        uuid id_pencairan FK
+        varchar jenis_dokumen
+        varchar file_path
+        varchar nomor_dokumen
+        date tanggal_dokumen
+        timestamp created_at
+        timestamp updated_at
+    }

@@ -1,0 +1,1353 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R ] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2116 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(LANGKAH PENGERJAAN SISTEM SIKERMA BARU) Tj
+T*
+(======================================) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(1. Tujuan Dokumen) Tj
+T*
+(-----------------) Tj
+T*
+() Tj
+T*
+(Dokumen ini menjelaskan langkah-langkah terbaru yang perlu dilakukan dalam pengembangan sistem) Tj
+T*
+(SIKERMA baru. Sistem ini menggunakan Laravel sebagai backend, React sebagai frontend, PostgreSQL) Tj
+T*
+(sebagai database kerja untuk proses CRUD, dan SQL Server sebagai database utama penyimpanan data) Tj
+T*
+(resmi.) Tj
+T*
+() Tj
+T*
+(Dokumen ini disusun berdasarkan konsep bahwa PostgreSQL digunakan untuk menjalankan logika aplikasi,) Tj
+T*
+(sedangkan SQL Server digunakan untuk menyimpan data SIKERMA lama dan data SIKERMA terbaru yang sudah) Tj
+T*
+(final.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(2. Konsep Arsitektur Data) Tj
+T*
+(-------------------------) Tj
+T*
+() Tj
+T*
+(Arsitektur data sistem SIKERMA baru adalah sebagai berikut:) Tj
+T*
+() Tj
+T*
+(- dbsikerma.sql adalah database lama SIKERMA.) Tj
+T*
+(- script and data sikerma.sql adalah hasil penarikan dan penyederhanaan data dari database lama ke) Tj
+T*
+(SQL Server.) Tj
+T*
+(- SQL Server adalah database utama yang menyimpan data lama dan data baru yang sudah final.) Tj
+T*
+(- PostgreSQL adalah database kerja aplikasi untuk proses CRUD, validasi, draft, status proses, dan) Tj
+T*
+(sinkronisasi.) Tj
+T*
+(- Laravel menjadi penghubung antara React, PostgreSQL, dan SQL Server.) Tj
+T*
+(- React menjadi tampilan frontend yang digunakan oleh user.) Tj
+T*
+() Tj
+T*
+(Alur umum sistem:) Tj
+T*
+() Tj
+T*
+(React -> Laravel -> PostgreSQL -> SQL Server) Tj
+T*
+() Tj
+T*
+(Artinya, user melakukan proses input dan perubahan data melalui React. Laravel memproses request) Tj
+T*
+(tersebut dan menyimpan proses CRUD ke PostgreSQL. Setelah data dinyatakan valid atau final, Laravel) Tj
+T*
+(mengirimkan data tersebut ke SQL Server sebagai penyimpanan resmi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3. Peran Setiap Komponen) Tj
+T*
+(------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3.1 React) Tj
+T*
+() Tj
+T*
+(React digunakan sebagai frontend sistem. Fungsi utamanya adalah:) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1853 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- Menampilkan daftar kerja sama.) Tj
+T*
+(- Menampilkan form usulan kerja sama.) Tj
+T*
+(- Menampilkan detail kerja sama.) Tj
+T*
+(- Menampilkan status validasi.) Tj
+T*
+(- Menampilkan data referensi seperti mitra, unit kerja, status kerja sama, sumber dana, dan bentuk) Tj
+T*
+(kegiatan.) Tj
+T*
+(- Mengirim input user ke API Laravel.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3.2 Laravel) Tj
+T*
+() Tj
+T*
+(Laravel digunakan sebagai backend sistem. Fungsi utamanya adalah:) Tj
+T*
+() Tj
+T*
+(- Menerima request dari React.) Tj
+T*
+(- Melakukan validasi data.) Tj
+T*
+(- Menjalankan CRUD ke PostgreSQL.) Tj
+T*
+(- Membaca data referensi dari SQL Server.) Tj
+T*
+(- Mengirim data final dari PostgreSQL ke SQL Server.) Tj
+T*
+(- Mengelola status sinkronisasi.) Tj
+T*
+(- Menyediakan API untuk frontend.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3.3 PostgreSQL) Tj
+T*
+() Tj
+T*
+(PostgreSQL digunakan sebagai database kerja aplikasi. Fungsi utamanya adalah:) Tj
+T*
+() Tj
+T*
+(- Menyimpan data draft.) Tj
+T*
+(- Menyimpan data usulan.) Tj
+T*
+(- Menyimpan data proses CRUD.) Tj
+T*
+(- Menyimpan status validasi.) Tj
+T*
+(- Menyimpan status sinkronisasi ke SQL Server.) Tj
+T*
+(- Menyimpan log proses aplikasi.) Tj
+T*
+(- Menyimpan relasi sementara yang dibutuhkan sistem.) Tj
+T*
+() Tj
+T*
+(PostgreSQL bukan database final utama. Data final tetap disimpan di SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3.4 SQL Server) Tj
+T*
+() Tj
+T*
+(SQL Server digunakan sebagai database utama. Fungsi utamanya adalah:) Tj
+T*
+() Tj
+T*
+(- Menyimpan data lama hasil export dari SIKERMA lama.) Tj
+T*
+(- Menyimpan data hasil penyederhanaan dari database lama.) Tj
+T*
+(- Menyediakan data referensi untuk sistem baru.) Tj
+T*
+(- Menyimpan data baru yang sudah final dari PostgreSQL.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(4. Langkah 1 - Finalisasi Konsep Arsitektur) Tj
+T*
+(-------------------------------------------) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1829 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(Langkah pertama adalah menetapkan secara jelas posisi setiap database.) Tj
+T*
+() Tj
+T*
+(Ketetapan arsitektur:) Tj
+T*
+() Tj
+T*
+(- PostgreSQL digunakan untuk proses CRUD aplikasi.) Tj
+T*
+(- SQL Server digunakan untuk penyimpanan resmi data lama dan data baru.) Tj
+T*
+(- Laravel menggunakan dua koneksi database, yaitu PostgreSQL dan SQL Server.) Tj
+T*
+(- React tidak berhubungan langsung dengan database, tetapi berkomunikasi melalui API Laravel.) Tj
+T*
+() Tj
+T*
+(Hasil yang harus diperoleh pada tahap ini:) Tj
+T*
+() Tj
+T*
+(- Diagram arsitektur sistem.) Tj
+T*
+(- Penjelasan peran PostgreSQL.) Tj
+T*
+(- Penjelasan peran SQL Server.) Tj
+T*
+(- Penjelasan alur data dari React sampai SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5. Langkah 2 - Analisis Database Lama) Tj
+T*
+(-------------------------------------) Tj
+T*
+() Tj
+T*
+(Langkah kedua adalah menganalisis database lama SIKERMA.) Tj
+T*
+() Tj
+T*
+(Sumber yang dianalisis:) Tj
+T*
+() Tj
+T*
+(- dbsikerma.sql) Tj
+T*
+(- script and data sikerma.sql) Tj
+T*
+() Tj
+T*
+(Tujuan analisis:) Tj
+T*
+() Tj
+T*
+(- Mengetahui tabel lama apa saja yang tersedia.) Tj
+T*
+(- Mengetahui tabel mana yang masih diperlukan.) Tj
+T*
+(- Mengetahui tabel mana yang hanya menjadi referensi.) Tj
+T*
+(- Mengetahui tabel mana yang menjadi sumber data transaksi kerja sama.) Tj
+T*
+(- Mengetahui kolom mana yang perlu digunakan dalam sistem baru.) Tj
+T*
+(- Mengetahui kolom mana yang tidak perlu digunakan.) Tj
+T*
+() Tj
+T*
+(Tabel penting dari hasil penyederhanaan SQL Server:) Tj
+T*
+() Tj
+T*
+(- kerjasama.mou) Tj
+T*
+(- kerjasama.sms_kerjasama) Tj
+T*
+(- kerjasama.unit_mapping) Tj
+T*
+(- pdrd.dudi) Tj
+T*
+(- pdrd.sms) Tj
+T*
+(- pdrd.satuan_pendidikan) Tj
+T*
+(- ref.status_kerjasama) Tj
+T*
+(- ref.sumber_dana) Tj
+T*
+(- ref.bentuk_kegiatan_kerjasama) Tj
+T*
+(- ref.bidang_kerjasama) Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1233 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- ref.kriteria_mitra) Tj
+T*
+(- ref.tingkat_kerjasama) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6. Langkah 3 - Kelompokkan Tabel SQL Server) Tj
+T*
+(-------------------------------------------) Tj
+T*
+() Tj
+T*
+(Setelah tabel lama diketahui, tabel SQL Server perlu dikelompokkan berdasarkan fungsinya.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6.1 Tabel Transaksi Lama) Tj
+T*
+() Tj
+T*
+(Tabel transaksi lama adalah tabel yang menyimpan data utama kerja sama.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- kerjasama.mou) Tj
+T*
+(- kerjasama.sms_kerjasama) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6.2 Tabel Mitra) Tj
+T*
+() Tj
+T*
+(Tabel mitra digunakan sebagai sumber data pihak mitra.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- pdrd.dudi) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6.3 Tabel Unit Kerja) Tj
+T*
+() Tj
+T*
+(Tabel unit kerja digunakan sebagai sumber data fakultas, prodi, atau unit yang terlibat.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- kerjasama.unit_mapping) Tj
+T*
+(- pdrd.sms) Tj
+T*
+(- pdrd.satuan_pendidikan) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6.4 Tabel Referensi) Tj
+T*
+() Tj
+T*
+(Tabel referensi digunakan sebagai master data.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- ref.status_kerjasama) Tj
+T*
+(- ref.sumber_dana) Tj
+T*
+(- ref.bentuk_kegiatan_kerjasama) Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 1399 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- ref.bidang_kerjasama) Tj
+T*
+(- ref.kriteria_mitra) Tj
+T*
+(- ref.tingkat_kerjasama) Tj
+T*
+() Tj
+T*
+(Hasil dari tahap ini adalah daftar tabel SQL Server yang dikelompokkan berdasarkan fungsi bisnisnya.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7. Langkah 4 - Tentukan Tabel PostgreSQL) Tj
+T*
+(----------------------------------------) Tj
+T*
+() Tj
+T*
+(PostgreSQL harus dirancang berdasarkan kebutuhan proses aplikasi, bukan hanya menyalin struktur SQL) Tj
+T*
+(Server.) Tj
+T*
+() Tj
+T*
+(Tabel PostgreSQL sebaiknya dikelompokkan menjadi:) Tj
+T*
+() Tj
+T*
+(- Tabel master lokal.) Tj
+T*
+(- Tabel transaksi CRUD.) Tj
+T*
+(- Tabel proses dan validasi.) Tj
+T*
+(- Tabel sinkronisasi.) Tj
+T*
+(- Tabel user dan log.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.1 Tabel Master Lokal) Tj
+T*
+() Tj
+T*
+(Tabel master lokal digunakan untuk data referensi yang sering dibutuhkan aplikasi.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- tb_status_kerjasama) Tj
+T*
+(- tb_sumber_dana) Tj
+T*
+(- tb_bentuk_kegiatan) Tj
+T*
+(- tb_bidang_usaha) Tj
+T*
+(- tb_klasifikasi_mitra) Tj
+T*
+(- tb_jenis_dokumen) Tj
+T*
+(- tb_country) Tj
+T*
+(- tb_mitra) Tj
+T*
+(- tb_unit_kerja) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.2 Tabel Transaksi CRUD) Tj
+T*
+() Tj
+T*
+(Tabel transaksi CRUD digunakan untuk proses utama aplikasi.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- tb_kerjasama) Tj
+T*
+(- tb_kerjasama_usulan) Tj
+T*
+(- tb_kegiatan) Tj
+T*
+(- tb_pencairan) Tj
+T*
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 1609 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- tb_target) Tj
+T*
+(- tb_kerjasama_lampiran) Tj
+T*
+(- tb_kerjasama_termin) Tj
+T*
+(- tb_kerjasama_anggota) Tj
+T*
+(- tb_kerjasama_penggiat) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.3 Tabel Sinkronisasi) Tj
+T*
+() Tj
+T*
+(Sinkronisasi dapat dibuat sebagai tabel khusus atau sebagai atribut tambahan pada tabel transaksi.) Tj
+T*
+() Tj
+T*
+(Atribut yang disarankan:) Tj
+T*
+() Tj
+T*
+(- sqlserver_reference_id) Tj
+T*
+(- legacy_source_id) Tj
+T*
+(- sync_status) Tj
+T*
+(- synced_at) Tj
+T*
+(- sync_error) Tj
+T*
+(- crud_status) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7.4 Tabel User dan Log) Tj
+T*
+() Tj
+T*
+(Tabel user dan log digunakan untuk mengelola akses aplikasi.) Tj
+T*
+() Tj
+T*
+(Contoh:) Tj
+T*
+() Tj
+T*
+(- tb_users) Tj
+T*
+(- tb_role) Tj
+T*
+(- tb_user_acces_logs) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8. Langkah 5 - Buat Table Mapping) Tj
+T*
+(---------------------------------) Tj
+T*
+() Tj
+T*
+(Table mapping adalah tahap utama dalam penyusunan rancangan database PostgreSQL.) Tj
+T*
+() Tj
+T*
+(Mapping yang diperlukan dalam proyek ini adalah:) Tj
+T*
+() Tj
+T*
+(1. SQL Server lama atau referensi ke PostgreSQL CRUD.) Tj
+T*
+(2. SQL Server referensi ke PostgreSQL master lokal.) Tj
+T*
+(3. PostgreSQL CRUD ke SQL Server final.) Tj
+T*
+() Tj
+T*
+(Format mapping yang disarankan:) Tj
+T*
+() Tj
+T*
+(| Tabel Sumber | Kolom Sumber | Tabel PostgreSQL | Kolom PostgreSQL | Jenis Mapping | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| kerjasama.mou | id_mou | tb_kerjasama | id_kerjasama | langsung | ID utama kerja sama |) Tj
+T*
+(| kerjasama.mou | sk_mou | tb_kerjasama | nomor_dokumen | langsung | Nomor dokumen kerja sama |) Tj
+T*
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2182 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(| kerjasama.mou | judul_mou | tb_kerjasama | judul_kerjasama | langsung | Judul kerja sama |) Tj
+T*
+(| kerjasama.mou | uraian_mou | tb_kerjasama | deskripsi | langsung | Uraian kerja sama |) Tj
+T*
+(| kerjasama.mou | tgl_mulai | tb_kerjasama | tgl_awal | langsung | Tanggal mulai |) Tj
+T*
+(| kerjasama.mou | tgl_selesai | tb_kerjasama | tgl_berakhir | langsung | Tanggal selesai |) Tj
+T*
+(| kerjasama.sms_kerjasama | besaran_kerjasama | tb_kerjasama | anggaran | langsung | Nilai kerja) Tj
+T*
+(sama |) Tj
+T*
+(| pdrd.dudi | nm_lemb | tb_mitra | nama | langsung | Nama mitra |) Tj
+T*
+(| pdrd.dudi | email | tb_mitra | email | langsung | Email mitra |) Tj
+T*
+(| pdrd.dudi | npwp | tb_mitra | npwp | langsung | NPWP mitra |) Tj
+T*
+(| pdrd.dudi | jln, rt, rw, ds_kel, kode_pos | tb_mitra | alamat | gabungan | Alamat lengkap mitra |) Tj
+T*
+(| ref.status_kerjasama | nm_stat_kerjasama | tb_status_kerjasama | status | langsung | Status kerja) Tj
+T*
+(sama |) Tj
+T*
+(| ref.sumber_dana | nm_sumber_dana | tb_sumber_dana | nama_sumber_dana | langsung | Sumber dana |) Tj
+T*
+() Tj
+T*
+(Jenis mapping dapat berupa:) Tj
+T*
+() Tj
+T*
+(- langsung, jika kolom sumber langsung masuk ke kolom tujuan.) Tj
+T*
+(- gabungan, jika beberapa kolom sumber digabung menjadi satu kolom tujuan.) Tj
+T*
+(- transformasi, jika data perlu diubah format atau nilainya.) Tj
+T*
+(- default, jika data tidak ada di sumber dan diisi nilai default.) Tj
+T*
+(- input baru, jika data hanya berasal dari aplikasi baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(9. Langkah 6 - Tentukan Status Proses PostgreSQL) Tj
+T*
+(------------------------------------------------) Tj
+T*
+() Tj
+T*
+(Karena PostgreSQL berfungsi sebagai database kerja, maka tabel transaksi perlu memiliki status) Tj
+T*
+(proses.) Tj
+T*
+() Tj
+T*
+(Contoh status CRUD:) Tj
+T*
+() Tj
+T*
+(- draft) Tj
+T*
+(- submitted) Tj
+T*
+(- validated) Tj
+T*
+(- approved) Tj
+T*
+(- rejected) Tj
+T*
+() Tj
+T*
+(Contoh status sinkronisasi:) Tj
+T*
+() Tj
+T*
+(- pending) Tj
+T*
+(- synced) Tj
+T*
+(- failed) Tj
+T*
+() Tj
+T*
+(Contoh atribut pada tb_kerjasama:) Tj
+T*
+() Tj
+T*
+(- id_kerjasama) Tj
+T*
+(- sqlserver_reference_id) Tj
+T*
+(- nomor_dokumen) Tj
+T*
+(- judul_kerjasama) Tj
+T*
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 1707 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- tgl_awal) Tj
+T*
+(- tgl_berakhir) Tj
+T*
+(- anggaran) Tj
+T*
+(- crud_status) Tj
+T*
+(- sync_status) Tj
+T*
+(- synced_at) Tj
+T*
+(- sync_error) Tj
+T*
+(- created_at) Tj
+T*
+(- updated_at) Tj
+T*
+() Tj
+T*
+(Atribut ini membantu sistem mengetahui apakah data masih diproses di PostgreSQL atau sudah berhasil) Tj
+T*
+(disimpan ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(10. Langkah 7 - Susun ERD PostgreSQL) Tj
+T*
+(------------------------------------) Tj
+T*
+() Tj
+T*
+(ERD PostgreSQL dibuat setelah table mapping selesai.) Tj
+T*
+() Tj
+T*
+(ERD PostgreSQL harus menggambarkan:) Tj
+T*
+() Tj
+T*
+(- Tabel master.) Tj
+T*
+(- Tabel transaksi CRUD.) Tj
+T*
+(- Tabel proses validasi.) Tj
+T*
+(- Tabel sinkronisasi.) Tj
+T*
+(- Tabel user dan log.) Tj
+T*
+(- Relasi antar tabel.) Tj
+T*
+(- Atribut bisnis.) Tj
+T*
+(- Atribut proses.) Tj
+T*
+(- Atribut sinkronisasi.) Tj
+T*
+() Tj
+T*
+(Penting untuk dipahami bahwa ERD PostgreSQL tidak harus sama persis dengan ERD SQL Server. ERD) Tj
+T*
+(PostgreSQL harus mengikuti kebutuhan proses sistem baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(11. Langkah 8 - Tentukan Alur CRUD Sistem) Tj
+T*
+(-----------------------------------------) Tj
+T*
+() Tj
+T*
+(Sebelum membuat kode, alur CRUD harus ditentukan.) Tj
+T*
+() Tj
+T*
+(Contoh alur kerja sama:) Tj
+T*
+() Tj
+T*
+(1. User membuat usulan kerja sama melalui React.) Tj
+T*
+(2. Laravel menerima data dan melakukan validasi awal.) Tj
+T*
+(3. Data disimpan ke PostgreSQL dengan status draft atau submitted.) Tj
+T*
+(4. Admin atau verifikator memeriksa data.) Tj
+T*
+(5. Jika data disetujui, status berubah menjadi approved.) Tj
+T*
+(6. Laravel mengirim data final ke SQL Server.) Tj
+T*
+(7. Jika berhasil, sync_status berubah menjadi synced.) Tj
+T*
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 1735 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(8. Jika gagal, sync_status berubah menjadi failed dan sync_error menyimpan pesan error.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12. Langkah 9 - Tentukan Alur Sinkronisasi ke SQL Server) Tj
+T*
+(--------------------------------------------------------) Tj
+T*
+() Tj
+T*
+(Sinkronisasi adalah proses pengiriman data final dari PostgreSQL ke SQL Server.) Tj
+T*
+() Tj
+T*
+(Pilihan sinkronisasi:) Tj
+T*
+() Tj
+T*
+(- Sinkronisasi langsung setelah data approved.) Tj
+T*
+(- Sinkronisasi manual oleh admin.) Tj
+T*
+(- Sinkronisasi otomatis berkala.) Tj
+T*
+() Tj
+T*
+(Untuk tahap pengembangan dan skripsi, alur yang paling mudah dijelaskan adalah:) Tj
+T*
+() Tj
+T*
+(Data dikirim ke SQL Server setelah status approved.) Tj
+T*
+() Tj
+T*
+(Atribut yang diperlukan untuk mendukung sinkronisasi:) Tj
+T*
+() Tj
+T*
+(- sync_status) Tj
+T*
+(- synced_at) Tj
+T*
+(- sync_error) Tj
+T*
+(- sqlserver_reference_id) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13. Langkah 10 - Susun Database Life Cycle) Tj
+T*
+(------------------------------------------) Tj
+T*
+() Tj
+T*
+(Database Life Cycle untuk sistem SIKERMA dapat dijabarkan sebagai berikut:) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.1 Initial Study) Tj
+T*
+() Tj
+T*
+(Mempelajari sistem lama SIKERMA, struktur dbsikerma.sql, hasil penyederhanaan ke SQL Server, dan) Tj
+T*
+(kebutuhan sistem baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.2 Requirement Analysis) Tj
+T*
+() Tj
+T*
+(Menentukan kebutuhan sistem, yaitu CRUD kerja sama melalui PostgreSQL dan penyimpanan data final ke) Tj
+T*
+(SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.3 Conceptual Design) Tj
+T*
+() Tj
+T*
+(Menentukan entitas utama seperti kerja sama, mitra, unit kerja, user, status kerja sama, sumber) Tj
+T*
+(dana, bentuk kegiatan, kegiatan, pencairan, target, dan lampiran.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 1588 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(13.4 Logical Design) Tj
+T*
+() Tj
+T*
+(Menyusun tabel PostgreSQL berdasarkan entitas dan proses aplikasi, termasuk atribut bisnis, atribut) Tj
+T*
+(relasi, atribut status, dan atribut sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.5 Physical Design) Tj
+T*
+() Tj
+T*
+(Menerjemahkan rancangan tabel menjadi migration Laravel dengan tipe data PostgreSQL.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.6 Implementation) Tj
+T*
+() Tj
+T*
+(Membuat koneksi Laravel ke PostgreSQL dan SQL Server, lalu membangun API CRUD dan API sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.7 Data Conversion and Loading) Tj
+T*
+() Tj
+T*
+(Mengambil data yang diperlukan dari SQL Server ke PostgreSQL berdasarkan table mapping.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.8 Testing and Evaluation) Tj
+T*
+() Tj
+T*
+(Menguji jumlah data, validitas relasi, proses CRUD, dan keberhasilan sinkronisasi ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.9 Operation) Tj
+T*
+() Tj
+T*
+(Sistem digunakan oleh user melalui React. PostgreSQL menjalankan proses CRUD, sedangkan SQL Server) Tj
+T*
+(menyimpan data final.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.10 Maintenance) Tj
+T*
+() Tj
+T*
+(Melakukan perbaikan mapping, sinkronisasi, struktur tabel, dan proses aplikasi jika ada kebutuhan) Tj
+T*
+(baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(14. Langkah 11 - Buat Migration Laravel) Tj
+T*
+(---------------------------------------) Tj
+T*
+() Tj
+T*
+(Migration Laravel dibuat setelah ERD PostgreSQL dinyatakan final.) Tj
+T*
+() Tj
+T*
+(Urutan pembuatan migration:) Tj
+T*
+() Tj
+T*
+(1. Tabel master.) Tj
+T*
+(2. Tabel user dan role.) Tj
+T*
+(3. Tabel transaksi utama.) Tj
+T*
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 1513 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(4. Tabel detail transaksi.) Tj
+T*
+(5. Tabel lampiran.) Tj
+T*
+(6. Tabel sinkronisasi.) Tj
+T*
+(7. Foreign key dan index.) Tj
+T*
+() Tj
+T*
+(Tahap ini belum perlu dilakukan sebelum table mapping dan ERD final selesai.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(15. Langkah 12 - Buat API Laravel) Tj
+T*
+(---------------------------------) Tj
+T*
+() Tj
+T*
+(API Laravel dibuat setelah database PostgreSQL siap.) Tj
+T*
+() Tj
+T*
+(API yang diperlukan:) Tj
+T*
+() Tj
+T*
+(- API referensi dari SQL Server.) Tj
+T*
+(- API CRUD PostgreSQL.) Tj
+T*
+(- API validasi kerja sama.) Tj
+T*
+(- API sinkronisasi PostgreSQL ke SQL Server.) Tj
+T*
+(- API monitoring status sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(16. Langkah 13 - Buat Frontend React) Tj
+T*
+(------------------------------------) Tj
+T*
+() Tj
+T*
+(Frontend React dibuat berdasarkan API yang sudah tersedia.) Tj
+T*
+() Tj
+T*
+(Halaman yang dibutuhkan:) Tj
+T*
+() Tj
+T*
+(- Dashboard kerja sama.) Tj
+T*
+(- Daftar kerja sama.) Tj
+T*
+(- Form usulan kerja sama.) Tj
+T*
+(- Detail kerja sama.) Tj
+T*
+(- Validasi kerja sama.) Tj
+T*
+(- Lampiran kerja sama.) Tj
+T*
+(- Kegiatan kerja sama.) Tj
+T*
+(- Pencairan kerja sama.) Tj
+T*
+(- Monitoring sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(17. Langkah 14 - Uji Sistem) Tj
+T*
+(---------------------------) Tj
+T*
+() Tj
+T*
+(Pengujian sistem dilakukan untuk memastikan alur berjalan sesuai rancangan.) Tj
+T*
+() Tj
+T*
+(Pengujian yang perlu dilakukan:) Tj
+T*
+() Tj
+T*
+(- CRUD di PostgreSQL.) Tj
+T*
+(- Pembacaan referensi dari SQL Server.) Tj
+T*
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 1780 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- Sinkronisasi data final ke SQL Server.) Tj
+T*
+(- Validasi relasi antar tabel.) Tj
+T*
+(- Pengecekan status sync_status.) Tj
+T*
+(- Pengecekan data gagal sinkron.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(18. Urutan Pengerjaan Yang Disarankan) Tj
+T*
+(-------------------------------------) Tj
+T*
+() Tj
+T*
+(Urutan pengerjaan proyek SIKERMA yang paling aman adalah:) Tj
+T*
+() Tj
+T*
+(1. Finalkan konsep arsitektur data.) Tj
+T*
+(2. Analisis database lama dan SQL Server hasil penyederhanaan.) Tj
+T*
+(3. Kelompokkan tabel SQL Server.) Tj
+T*
+(4. Tentukan tabel PostgreSQL berdasarkan proses CRUD.) Tj
+T*
+(5. Buat table mapping lengkap.) Tj
+T*
+(6. Tentukan atribut status dan sinkronisasi.) Tj
+T*
+(7. Buat ERD PostgreSQL.) Tj
+T*
+(8. Susun Database Life Cycle.) Tj
+T*
+(9. Buat migration Laravel.) Tj
+T*
+(10. Buat API Laravel.) Tj
+T*
+(11. Buat frontend React.) Tj
+T*
+(12. Uji sinkronisasi PostgreSQL ke SQL Server.) Tj
+T*
+(13. Evaluasi dan perbaiki rancangan.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(19. Kesimpulan) Tj
+T*
+(--------------) Tj
+T*
+() Tj
+T*
+(Langkah pengerjaan SIKERMA baru harus dimulai dari pemahaman arsitektur data. PostgreSQL digunakan) Tj
+T*
+(sebagai database kerja untuk menjalankan proses CRUD aplikasi, sedangkan SQL Server digunakan) Tj
+T*
+(sebagai database utama untuk menyimpan data lama dan data baru yang final.) Tj
+T*
+() Tj
+T*
+(Karena itu, table mapping menjadi tahap penting sebelum membuat ERD PostgreSQL. Table mapping) Tj
+T*
+(membantu menentukan data apa yang diambil dari SQL Server, bagaimana data tersebut diproses di) Tj
+T*
+(PostgreSQL, dan bagaimana data final dikirim kembali ke SQL Server.) Tj
+T*
+() Tj
+T*
+(Pengerjaan kode, migration Laravel, API, dan frontend sebaiknya dilakukan setelah table mapping dan) Tj
+T*
+(ERD PostgreSQL sudah final.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000192 00000 n 
+0000000365 00000 n 
+0000002533 00000 n 
+0000002706 00000 n 
+0000004611 00000 n 
+0000004784 00000 n 
+0000006665 00000 n 
+0000006839 00000 n 
+0000008125 00000 n 
+0000008300 00000 n 
+0000009752 00000 n 
+0000009927 00000 n 
+0000011589 00000 n 
+0000011764 00000 n 
+0000013999 00000 n 
+0000014174 00000 n 
+0000015934 00000 n 
+0000016109 00000 n 
+0000017897 00000 n 
+0000018072 00000 n 
+0000019713 00000 n 
+0000019888 00000 n 
+0000021454 00000 n 
+0000021629 00000 n 
+trailer
+<< /Size 27 /Root 1 0 R >>
+startxref
+23462
+%%EOF

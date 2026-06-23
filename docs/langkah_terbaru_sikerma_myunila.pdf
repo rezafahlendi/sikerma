@@ -1,0 +1,1454 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R ] /Count 13 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2499 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(LANGKAH TERBARU PENGERJAAN SISTEM SIKERMA DALAM EKOSISTEM MYUNILA) Tj
+T*
+(=================================================================) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(1. Tujuan Dokumen) Tj
+T*
+(-----------------) Tj
+T*
+() Tj
+T*
+(Dokumen ini menjelaskan langkah terbaru untuk membangun sistem SIKERMA berdasarkan pelurusan konsep) Tj
+T*
+(bahwa SIKERMA adalah salah satu fitur dalam ekosistem besar MyUnila. Pada tahap pengembangan) Tj
+T*
+(skripsi, SIKERMA dibuat agar dapat berjalan terlebih dahulu di lokal tanpa Docker, Kong Gateway, dan) Tj
+T*
+(integrasi penuh microservices. Setelah sistem lokal stabil, barulah sistem diarahkan agar dapat) Tj
+T*
+(digabungkan ke MyUnila.) Tj
+T*
+() Tj
+T*
+(Dokumen ini juga memperbarui penjelasan arsitektur data, posisi PostgreSQL, posisi SQL Server,) Tj
+T*
+(konsep SSO ID Unila, konsep user sebagai unit kerja, dan urutan langkah pengerjaan yang lebih) Tj
+T*
+(sesuai.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(2. Posisi SIKERMA Dalam MyUnila) Tj
+T*
+(-------------------------------) Tj
+T*
+() Tj
+T*
+(MyUnila adalah sistem besar Universitas Lampung yang mengintegrasikan banyak layanan dalam satu) Tj
+T*
+(ekosistem. SIKERMA merupakan salah satu fitur atau modul dalam ekosistem tersebut, khususnya untuk) Tj
+T*
+(pengelolaan data kerja sama.) Tj
+T*
+() Tj
+T*
+(Secara ideal, ketika sudah tergabung ke MyUnila, SIKERMA akan mengikuti pola arsitektur MyUnila) Tj
+T*
+(seperti autentikasi melalui SSO/JWT, layanan backend, dan integrasi database. Namun untuk tahap) Tj
+T*
+(pengembangan lokal, SIKERMA tidak langsung mengikuti seluruh infrastruktur MyUnila. Fokus utamanya) Tj
+T*
+(adalah membuat fitur SIKERMA berjalan secara lokal terlebih dahulu.) Tj
+T*
+() Tj
+T*
+(Kesimpulan posisi sistem:) Tj
+T*
+() Tj
+T*
+(- MyUnila adalah sistem induk.) Tj
+T*
+(- SIKERMA adalah fitur atau modul di dalam MyUnila.) Tj
+T*
+(- Versi lokal SIKERMA dibuat terlebih dahulu untuk kebutuhan pengembangan.) Tj
+T*
+(- Integrasi penuh ke MyUnila dilakukan setelah sistem lokal stabil.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3. Konsep Login Menggunakan SSO ID Unila) Tj
+T*
+(----------------------------------------) Tj
+T*
+() Tj
+T*
+(Sistem SIKERMA tidak menggunakan registrasi user bebas. Login hanya boleh menggunakan SSO ID Unila.) Tj
+T*
+(Artinya, user yang masuk ke sistem harus berasal dari identitas resmi Unila.) Tj
+T*
+() Tj
+T*
+(Dalam konteks SIKERMA, user yang memakai sistem disebut sebagai unit kerja. Unit kerja tersebut) Tj
+T*
+(terdiri dari:) Tj
+T*
+() Tj
+T*
+(- 8 fakultas.) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1858 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- 3 UPA.) Tj
+T*
+(- 7 biro.) Tj
+T*
+(- 1 pascasarjana.) Tj
+T*
+() Tj
+T*
+(Karena itu, tabel user pada sistem SIKERMA tidak boleh dipahami sebagai tabel user umum untuk) Tj
+T*
+(registrasi manual. Tabel user berfungsi untuk menyimpan hasil identifikasi dari SSO ID Unila dan) Tj
+T*
+(menghubungkannya dengan unit kerja.) Tj
+T*
+() Tj
+T*
+(Relasi konsep login:) Tj
+T*
+() Tj
+T*
+(SSO ID Unila -> tb_users -> tb_unit_kerja -> akses fitur SIKERMA) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(4. Makna Tabel User Dalam SIKERMA) Tj
+T*
+(---------------------------------) Tj
+T*
+() Tj
+T*
+(Tabel tb_users tetap dibutuhkan, tetapi fungsinya bukan untuk membuat akun baru secara manual. Tabel) Tj
+T*
+(ini digunakan untuk menyimpan identitas user yang berasal dari SSO ID Unila.) Tj
+T*
+() Tj
+T*
+(Contoh atribut yang sesuai:) Tj
+T*
+() Tj
+T*
+(- id_users.) Tj
+T*
+(- myunila_id_pengguna.) Tj
+T*
+(- sso_id.) Tj
+T*
+(- email.) Tj
+T*
+(- name.) Tj
+T*
+(- id_unit_kerja.) Tj
+T*
+(- role_id.) Tj
+T*
+(- is_active.) Tj
+T*
+() Tj
+T*
+(Penjelasan:) Tj
+T*
+() Tj
+T*
+(- sso_id adalah identitas login dari SSO Unila.) Tj
+T*
+(- id_unit_kerja menunjukkan unit kerja pemilik user.) Tj
+T*
+(- role_id menunjukkan hak akses user dalam fitur SIKERMA.) Tj
+T*
+(- is_active menunjukkan apakah user aktif dalam sistem.) Tj
+T*
+() Tj
+T*
+(Untuk tahap lokal, SSO ID Unila dapat disimulasikan terlebih dahulu. Saat sistem digabung ke) Tj
+T*
+(MyUnila, data login dapat diarahkan ke Auth Service atau mekanisme autentikasi MyUnila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5. Konsep Unit Kerja) Tj
+T*
+(--------------------) Tj
+T*
+() Tj
+T*
+(Unit kerja adalah aktor utama dalam sistem SIKERMA. Unit kerja dapat mengajukan kerja sama,) Tj
+T*
+(memproses kerja sama, melihat data kerja sama, dan menjadi pemilik data kerja sama.) Tj
+T*
+() Tj
+T*
+(Tabel tb_unit_kerja perlu menjadi master organisasi yang mencakup:) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1576 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(- Fakultas.) Tj
+T*
+(- UPA.) Tj
+T*
+(- Biro.) Tj
+T*
+(- Pascasarjana.) Tj
+T*
+() Tj
+T*
+(Contoh atribut tb_unit_kerja:) Tj
+T*
+() Tj
+T*
+(- id_unit_kerja.) Tj
+T*
+(- id_unit_parent.) Tj
+T*
+(- kode_unit.) Tj
+T*
+(- nama_unit.) Tj
+T*
+(- nama_pendek.) Tj
+T*
+(- jenis_unit.) Tj
+T*
+(- is_active.) Tj
+T*
+() Tj
+T*
+(jenis_unit dapat berisi nilai seperti fakultas, upa, biro, dan pascasarjana. Atribut ini membantu) Tj
+T*
+(pengelompokan dan hak akses data.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(6. Arsitektur Sistem Lokal) Tj
+T*
+(--------------------------) Tj
+T*
+() Tj
+T*
+(Pada tahap lokal, sistem dibuat lebih sederhana dibandingkan arsitektur MyUnila penuh.) Tj
+T*
+() Tj
+T*
+(Komponen lokal:) Tj
+T*
+() Tj
+T*
+(- React sebagai frontend.) Tj
+T*
+(- Laravel sebagai backend.) Tj
+T*
+(- PostgreSQL sebagai database kerja CRUD.) Tj
+T*
+(- SQL Server sebagai database referensi dan penyimpanan final.) Tj
+T*
+(- SSO ID Unila disimulasikan atau dimock terlebih dahulu.) Tj
+T*
+() Tj
+T*
+(Alur lokal:) Tj
+T*
+() Tj
+T*
+(React -> Laravel -> PostgreSQL -> SQL Server) Tj
+T*
+() Tj
+T*
+(Penjelasan:) Tj
+T*
+() Tj
+T*
+(1. User login menggunakan simulasi SSO ID Unila.) Tj
+T*
+(2. Laravel mengenali user dan unit kerjanya.) Tj
+T*
+(3. User menjalankan proses CRUD SIKERMA.) Tj
+T*
+(4. Data proses disimpan di PostgreSQL.) Tj
+T*
+(5. Data final dikirim dan disimpan ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7. Arsitektur Saat Digabung Ke MyUnila) Tj
+T*
+(--------------------------------------) Tj
+T*
+() Tj
+T*
+(Saat SIKERMA digabungkan ke MyUnila, alur sistem akan menyesuaikan arsitektur MyUnila.) Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1635 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(Alur target MyUnila:) Tj
+T*
+() Tj
+T*
+(User -> SSO Unila/Auth Service -> MyUnila -> Fitur SIKERMA -> Laravel Service -> PostgreSQL/SQL) Tj
+T*
+(Server) Tj
+T*
+() Tj
+T*
+(Penjelasan:) Tj
+T*
+() Tj
+T*
+(- User login melalui SSO Unila.) Tj
+T*
+(- MyUnila memberikan identitas user atau token.) Tj
+T*
+(- SIKERMA membaca identitas user tersebut.) Tj
+T*
+(- SIKERMA menentukan unit kerja dan role user.) Tj
+T*
+(- Proses CRUD tetap berjalan melalui Laravel.) Tj
+T*
+(- Data kerja diproses di PostgreSQL.) Tj
+T*
+(- Data final disimpan di SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8. Posisi PostgreSQL dan SQL Server) Tj
+T*
+(-----------------------------------) Tj
+T*
+() Tj
+T*
+(PostgreSQL dan SQL Server memiliki fungsi berbeda.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.1 PostgreSQL) Tj
+T*
+() Tj
+T*
+(PostgreSQL digunakan sebagai database kerja CRUD aplikasi. PostgreSQL menyimpan:) Tj
+T*
+() Tj
+T*
+(- Draft data kerja sama.) Tj
+T*
+(- Usulan kerja sama.) Tj
+T*
+(- Proses validasi.) Tj
+T*
+(- Status CRUD.) Tj
+T*
+(- Status sinkronisasi.) Tj
+T*
+(- Log proses aplikasi.) Tj
+T*
+(- Data sementara yang dibutuhkan sistem lokal.) Tj
+T*
+() Tj
+T*
+(PostgreSQL bukan penyimpanan akhir utama.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(8.2 SQL Server) Tj
+T*
+() Tj
+T*
+(SQL Server digunakan sebagai database utama penyimpanan resmi SIKERMA. SQL Server menyimpan:) Tj
+T*
+() Tj
+T*
+(- Data lama SIKERMA.) Tj
+T*
+(- Data hasil penyederhanaan dari database lama.) Tj
+T*
+(- Data referensi.) Tj
+T*
+(- Data baru yang sudah final.) Tj
+T*
+() Tj
+T*
+(Dengan demikian, data terbaru SIKERMA tetap akan disimpan di SQL Server setelah melewati proses di) Tj
+T*
+(PostgreSQL.) Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2543 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+() Tj
+T*
+(9. Posisi Database Lama) Tj
+T*
+(-----------------------) Tj
+T*
+() Tj
+T*
+(Sumber data lama terdiri dari:) Tj
+T*
+() Tj
+T*
+(- dbsikerma.sql sebagai database lama SIKERMA.) Tj
+T*
+(- script and data sikerma.sql sebagai data yang telah ditarik dari database lama ke SQL Server dan) Tj
+T*
+(disederhanakan menjadi beberapa tabel.) Tj
+T*
+() Tj
+T*
+(Data lama tidak perlu disalin seluruhnya ke PostgreSQL. PostgreSQL hanya mengambil atau menyimpan) Tj
+T*
+(data yang diperlukan untuk menjalankan proses CRUD dan validasi aplikasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(10. Konsep Table Mapping Yang Tepat) Tj
+T*
+(-----------------------------------) Tj
+T*
+() Tj
+T*
+(Table mapping dalam proyek ini tidak hanya memetakan database lama ke PostgreSQL. Karena SQL Server) Tj
+T*
+(menjadi penyimpanan final, mapping harus dilihat dalam tiga arah:) Tj
+T*
+() Tj
+T*
+(1. Mapping data lama ke SQL Server hasil penyederhanaan.) Tj
+T*
+(2. Mapping SQL Server ke PostgreSQL untuk kebutuhan CRUD lokal.) Tj
+T*
+(3. Mapping PostgreSQL ke SQL Server sebagai penyimpanan final.) Tj
+T*
+() Tj
+T*
+(Selain itu, perlu mapping khusus untuk user dan unit kerja:) Tj
+T*
+() Tj
+T*
+(SSO ID Unila -> tb_users -> tb_unit_kerja) Tj
+T*
+() Tj
+T*
+(Format table mapping yang disarankan:) Tj
+T*
+() Tj
+T*
+(| Tabel Sumber | Kolom Sumber | Tabel Tujuan | Kolom Tujuan | Jenis Mapping | Keterangan |) Tj
+T*
+(|---|---|---|---|---|---|) Tj
+T*
+(| kerjasama.mou | id_mou | tb_kerjasama | sqlserver_reference_id | referensi | ID kerja sama dari) Tj
+T*
+(SQL Server |) Tj
+T*
+(| kerjasama.mou | sk_mou | tb_kerjasama | nomor_dokumen | langsung | Nomor dokumen kerja sama |) Tj
+T*
+(| kerjasama.mou | judul_mou | tb_kerjasama | judul_kerjasama | langsung | Judul kerja sama |) Tj
+T*
+(| kerjasama.mou | tgl_mulai | tb_kerjasama | tgl_awal | langsung | Tanggal mulai kerja sama |) Tj
+T*
+(| kerjasama.mou | tgl_selesai | tb_kerjasama | tgl_berakhir | langsung | Tanggal akhir kerja sama |) Tj
+T*
+(| pdrd.dudi | nm_lemb | tb_mitra | nama | langsung | Nama mitra |) Tj
+T*
+(| pdrd.dudi | email | tb_mitra | email | langsung | Email mitra |) Tj
+T*
+(| ref.status_kerjasama | nm_stat_kerjasama | tb_status_kerjasama | status | langsung | Status kerja) Tj
+T*
+(sama |) Tj
+T*
+(| SSO Unila | sso_id | tb_users | sso_id | autentikasi | Identitas user dari SSO |) Tj
+T*
+(| Master Unit Unila | nama_unit | tb_unit_kerja | nama_unit | master lokal | Nama unit kerja |) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(11. Atribut Sinkronisasi Yang Perlu Ada) Tj
+T*
+(---------------------------------------) Tj
+T*
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 1419 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(Karena PostgreSQL hanya database kerja dan SQL Server adalah penyimpanan final, tabel transaksi) Tj
+T*
+(PostgreSQL perlu atribut sinkronisasi.) Tj
+T*
+() Tj
+T*
+(Atribut yang disarankan:) Tj
+T*
+() Tj
+T*
+(- sqlserver_reference_id.) Tj
+T*
+(- legacy_source_id.) Tj
+T*
+(- crud_status.) Tj
+T*
+(- sync_status.) Tj
+T*
+(- synced_at.) Tj
+T*
+(- sync_error.) Tj
+T*
+(- created_by.) Tj
+T*
+(- updated_by.) Tj
+T*
+() Tj
+T*
+(Contoh nilai crud_status:) Tj
+T*
+() Tj
+T*
+(- draft.) Tj
+T*
+(- submitted.) Tj
+T*
+(- validated.) Tj
+T*
+(- approved.) Tj
+T*
+(- rejected.) Tj
+T*
+() Tj
+T*
+(Contoh nilai sync_status:) Tj
+T*
+() Tj
+T*
+(- pending.) Tj
+T*
+(- synced.) Tj
+T*
+(- failed.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12. Langkah Terbaru Pengerjaan Sistem SIKERMA) Tj
+T*
+(---------------------------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.1 Finalkan Batas Sistem Lokal) Tj
+T*
+() Tj
+T*
+(Tentukan bahwa sistem lokal tidak memakai Docker, Kong Gateway, Redis, dan monitoring penuh. Sistem) Tj
+T*
+(lokal cukup memakai Laravel, React, PostgreSQL, dan SQL Server.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Batas sistem lokal jelas.) Tj
+T*
+(- Komponen yang dipakai jelas.) Tj
+T*
+(- Komponen MyUnila yang belum dipakai juga jelas.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.2 Definisikan Posisi SIKERMA Dalam MyUnila) Tj
+T*
+() Tj
+T*
+(Jelaskan bahwa SIKERMA adalah fitur MyUnila, tetapi dikerjakan lokal terlebih dahulu.) Tj
+T*
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 1350 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Narasi hubungan SIKERMA dengan MyUnila.) Tj
+T*
+(- Alur lokal.) Tj
+T*
+(- Alur target saat merger ke MyUnila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.3 Rancang Master Unit Kerja) Tj
+T*
+() Tj
+T*
+(Susun data master unit kerja yang terdiri dari 8 fakultas, 3 UPA, 7 biro, dan 1 pascasarjana.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Daftar unit kerja.) Tj
+T*
+(- Struktur tb_unit_kerja.) Tj
+T*
+(- Relasi unit kerja dengan user dan kerja sama.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.4 Rancang User Berbasis SSO ID Unila) Tj
+T*
+() Tj
+T*
+(Tentukan bahwa user berasal dari SSO ID Unila. Untuk lokal, buat simulasi user SSO terlebih dahulu.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Struktur tb_users.) Tj
+T*
+(- Relasi tb_users ke tb_unit_kerja.) Tj
+T*
+(- Relasi tb_users ke tb_role.) Tj
+T*
+(- Penjelasan bahwa tidak ada registrasi manual.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.5 Rancang Role Lokal) Tj
+T*
+() Tj
+T*
+(Walaupun login memakai SSO, fitur SIKERMA tetap perlu role untuk hak akses.) Tj
+T*
+() Tj
+T*
+(Contoh role:) Tj
+T*
+() Tj
+T*
+(- admin_sikerma.) Tj
+T*
+(- operator_unit.) Tj
+T*
+(- verifikator.) Tj
+T*
+(- pimpinan.) Tj
+T*
+(- viewer.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Daftar role.) Tj
+T*
+(- Hak akses setiap role.) Tj
+T*
+(- Relasi role dengan user.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 1320 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(12.6 Analisis Database Lama dan SQL Server) Tj
+T*
+() Tj
+T*
+(Analisis dbsikerma.sql dan script and data sikerma.sql untuk menentukan tabel yang masih dibutuhkan.) Tj
+T*
+() Tj
+T*
+(Tabel penting:) Tj
+T*
+() Tj
+T*
+(- kerjasama.mou.) Tj
+T*
+(- kerjasama.sms_kerjasama.) Tj
+T*
+(- kerjasama.unit_mapping.) Tj
+T*
+(- pdrd.dudi.) Tj
+T*
+(- pdrd.sms.) Tj
+T*
+(- pdrd.satuan_pendidikan.) Tj
+T*
+(- ref.status_kerjasama.) Tj
+T*
+(- ref.sumber_dana.) Tj
+T*
+(- ref.bentuk_kegiatan_kerjasama.) Tj
+T*
+(- ref.bidang_kerjasama.) Tj
+T*
+(- ref.kriteria_mitra.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.7 Kelompokkan Tabel SQL Server) Tj
+T*
+() Tj
+T*
+(Kelompokkan tabel SQL Server menjadi:) Tj
+T*
+() Tj
+T*
+(- Tabel transaksi lama.) Tj
+T*
+(- Tabel mitra.) Tj
+T*
+(- Tabel unit kerja.) Tj
+T*
+(- Tabel referensi.) Tj
+T*
+(- Tabel pendukung.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Daftar tabel sumber.) Tj
+T*
+(- Fungsi setiap tabel.) Tj
+T*
+(- Kolom yang masih dipakai.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.8 Tentukan Tabel PostgreSQL) Tj
+T*
+() Tj
+T*
+(Tabel PostgreSQL dirancang berdasarkan proses CRUD lokal.) Tj
+T*
+() Tj
+T*
+(Kelompok tabel:) Tj
+T*
+() Tj
+T*
+(- Tabel master lokal.) Tj
+T*
+(- Tabel transaksi CRUD.) Tj
+T*
+(- Tabel proses validasi.) Tj
+T*
+(- Tabel sinkronisasi.) Tj
+T*
+(- Tabel user dan log.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 1212 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(Contoh tabel utama:) Tj
+T*
+() Tj
+T*
+(- tb_users.) Tj
+T*
+(- tb_role.) Tj
+T*
+(- tb_unit_kerja.) Tj
+T*
+(- tb_mitra.) Tj
+T*
+(- tb_kerjasama.) Tj
+T*
+(- tb_kerjasama_usulan.) Tj
+T*
+(- tb_kegiatan.) Tj
+T*
+(- tb_pencairan.) Tj
+T*
+(- tb_target.) Tj
+T*
+(- tb_user_acces_logs.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.9 Buat Table Mapping Lengkap) Tj
+T*
+() Tj
+T*
+(Buat mapping kolom dari SQL Server ke PostgreSQL dan dari PostgreSQL ke SQL Server final.) Tj
+T*
+() Tj
+T*
+(Hasil tahap ini:) Tj
+T*
+() Tj
+T*
+(- Mapping tabel.) Tj
+T*
+(- Mapping kolom.) Tj
+T*
+(- Jenis mapping.) Tj
+T*
+(- Keterangan transformasi data.) Tj
+T*
+(- Penanda data yang berasal dari input baru.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.10 Susun ERD PostgreSQL) Tj
+T*
+() Tj
+T*
+(ERD dibuat setelah table mapping selesai. ERD PostgreSQL harus mengikuti kebutuhan CRUD lokal dan) Tj
+T*
+(sinkronisasi ke SQL Server.) Tj
+T*
+() Tj
+T*
+(ERD harus memuat:) Tj
+T*
+() Tj
+T*
+(- User SSO.) Tj
+T*
+(- Unit kerja.) Tj
+T*
+(- Role.) Tj
+T*
+(- Kerja sama.) Tj
+T*
+(- Mitra.) Tj
+T*
+(- Kegiatan.) Tj
+T*
+(- Lampiran.) Tj
+T*
+(- Pencairan.) Tj
+T*
+(- Target.) Tj
+T*
+(- Status sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.11 Buat Alur CRUD) Tj
+T*
+() Tj
+T*
+(Contoh alur:) Tj
+T*
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 1671 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(1. User login menggunakan SSO ID Unila lokal/mock.) Tj
+T*
+(2. Laravel membaca identitas user dan unit kerja.) Tj
+T*
+(3. User membuat usulan kerja sama.) Tj
+T*
+(4. Data disimpan di PostgreSQL dengan status draft atau submitted.) Tj
+T*
+(5. Verifikator memeriksa data.) Tj
+T*
+(6. Jika disetujui, status menjadi approved.) Tj
+T*
+(7. Laravel mengirim data final ke SQL Server.) Tj
+T*
+(8. PostgreSQL memperbarui sync_status menjadi synced atau failed.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.12 Buat Alur Sinkronisasi) Tj
+T*
+() Tj
+T*
+(Tentukan kapan data PostgreSQL dikirim ke SQL Server.) Tj
+T*
+() Tj
+T*
+(Rekomendasi:) Tj
+T*
+() Tj
+T*
+(- Data dikirim ke SQL Server setelah status approved.) Tj
+T*
+(- Jika berhasil, sync_status menjadi synced.) Tj
+T*
+(- Jika gagal, sync_status menjadi failed dan sync_error menyimpan pesan error.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.13 Buat Migration Laravel Setelah ERD Final) Tj
+T*
+() Tj
+T*
+(Migration dibuat setelah ERD PostgreSQL benar-benar final.) Tj
+T*
+() Tj
+T*
+(Urutan migration:) Tj
+T*
+() Tj
+T*
+(1. Master unit kerja.) Tj
+T*
+(2. Role dan user.) Tj
+T*
+(3. Master referensi.) Tj
+T*
+(4. Tabel kerja sama.) Tj
+T*
+(5. Tabel detail kerja sama.) Tj
+T*
+(6. Tabel lampiran, kegiatan, pencairan, dan target.) Tj
+T*
+(7. Atribut sinkronisasi dan index.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.14 Buat API Laravel Lokal) Tj
+T*
+() Tj
+T*
+(API yang perlu dibuat:) Tj
+T*
+() Tj
+T*
+(- API login lokal berbasis simulasi SSO.) Tj
+T*
+(- API user dan unit kerja.) Tj
+T*
+(- API referensi SQL Server.) Tj
+T*
+(- API CRUD PostgreSQL.) Tj
+T*
+(- API validasi.) Tj
+T*
+(- API sinkronisasi ke SQL Server.) Tj
+T*
+(- API status sinkronisasi.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 1612 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+(12.15 Buat Frontend React) Tj
+T*
+() Tj
+T*
+(Halaman React yang dibutuhkan:) Tj
+T*
+() Tj
+T*
+(- Login lokal/mock SSO.) Tj
+T*
+(- Dashboard SIKERMA.) Tj
+T*
+(- Daftar kerja sama.) Tj
+T*
+(- Form usulan kerja sama.) Tj
+T*
+(- Detail kerja sama.) Tj
+T*
+(- Validasi kerja sama.) Tj
+T*
+(- Unit kerja.) Tj
+T*
+(- Mitra.) Tj
+T*
+(- Kegiatan.) Tj
+T*
+(- Pencairan.) Tj
+T*
+(- Monitoring sinkronisasi.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(12.16 Siapkan Jalur Merger Ke MyUnila) Tj
+T*
+() Tj
+T*
+(Setelah lokal berjalan, bagian yang perlu disiapkan untuk merger:) Tj
+T*
+() Tj
+T*
+(- Login lokal diganti ke SSO/Auth Service MyUnila.) Tj
+T*
+(- Simulasi JWT diganti token asli MyUnila.) Tj
+T*
+(- Struktur user tetap membaca sso_id dan unit kerja.) Tj
+T*
+(- API disesuaikan dengan standar MyUnila.) Tj
+T*
+(- Routing dapat diarahkan melalui gateway MyUnila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13. Database Life Cycle Terbaru) Tj
+T*
+(-------------------------------) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.1 Initial Study) Tj
+T*
+() Tj
+T*
+(Mempelajari SIKERMA lama, dbsikerma.sql, SQL Server hasil penyederhanaan, arsitektur MyUnila, dan) Tj
+T*
+(kebutuhan SIKERMA lokal.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.2 Requirement Analysis) Tj
+T*
+() Tj
+T*
+(Menentukan kebutuhan sistem: login berbasis SSO ID Unila, user berbasis unit kerja, CRUD lokal di) Tj
+T*
+(PostgreSQL, dan penyimpanan final di SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.3 Conceptual Design) Tj
+T*
+() Tj
+T*
+(Menentukan entitas utama: user SSO, unit kerja, role, kerja sama, mitra, status, sumber dana, bentuk) Tj
+T*
+(kegiatan, kegiatan, pencairan, target, dan sinkronisasi.) Tj
+T*
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 1556 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+() Tj
+T*
+() Tj
+T*
+(13.4 Logical Design) Tj
+T*
+() Tj
+T*
+(Menyusun struktur tabel PostgreSQL berdasarkan kebutuhan CRUD lokal dan sinkronisasi ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.5 Physical Design) Tj
+T*
+() Tj
+T*
+(Menerjemahkan ERD ke migration Laravel PostgreSQL dengan tipe data yang sesuai.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.6 Implementation) Tj
+T*
+() Tj
+T*
+(Membangun koneksi Laravel ke PostgreSQL dan SQL Server, membuat API lokal, dan membuat frontend) Tj
+T*
+(React.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.7 Data Conversion and Loading) Tj
+T*
+() Tj
+T*
+(Mengambil data referensi dan data lama yang diperlukan dari SQL Server ke PostgreSQL sesuai table) Tj
+T*
+(mapping.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.8 Testing and Evaluation) Tj
+T*
+() Tj
+T*
+(Menguji login lokal, relasi user-unit kerja, CRUD PostgreSQL, pembacaan referensi SQL Server, dan) Tj
+T*
+(sinkronisasi final ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.9 Operation) Tj
+T*
+() Tj
+T*
+(Sistem lokal digunakan untuk menjalankan proses kerja sama. Data proses berada di PostgreSQL,) Tj
+T*
+(sedangkan data final disimpan ke SQL Server.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(13.10 Maintenance) Tj
+T*
+() Tj
+T*
+(Melakukan perbaikan mapping, struktur tabel, alur validasi, hak akses, dan sinkronisasi agar siap) Tj
+T*
+(digabung ke MyUnila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(14. Urutan Pengerjaan Yang Disarankan) Tj
+T*
+(-------------------------------------) Tj
+T*
+() Tj
+T*
+(Urutan terbaru:) Tj
+T*
+() Tj
+T*
+(1. Finalkan batas sistem lokal.) Tj
+T*
+(2. Jelaskan posisi SIKERMA sebagai fitur MyUnila.) Tj
+T*
+ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 1592 >>
+stream
+BT
+/F1 9 Tf
+50 800 Td
+12 TL
+(3. Rancang master unit kerja Unila.) Tj
+T*
+(4. Rancang user berbasis SSO ID Unila.) Tj
+T*
+(5. Rancang role dan hak akses lokal.) Tj
+T*
+(6. Analisis database lama dan SQL Server.) Tj
+T*
+(7. Kelompokkan tabel SQL Server.) Tj
+T*
+(8. Tentukan tabel PostgreSQL berdasarkan proses CRUD.) Tj
+T*
+(9. Buat table mapping lengkap.) Tj
+T*
+(10. Tambahkan atribut sinkronisasi.) Tj
+T*
+(11. Susun ERD PostgreSQL.) Tj
+T*
+(12. Susun Database Life Cycle.) Tj
+T*
+(13. Buat migration Laravel.) Tj
+T*
+(14. Buat API Laravel lokal.) Tj
+T*
+(15. Buat frontend React.) Tj
+T*
+(16. Uji CRUD lokal.) Tj
+T*
+(17. Uji sinkronisasi ke SQL Server.) Tj
+T*
+(18. Siapkan penyesuaian untuk merger ke MyUnila.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(15. Kesimpulan) Tj
+T*
+(--------------) Tj
+T*
+() Tj
+T*
+(SIKERMA adalah fitur dalam ekosistem MyUnila, tetapi pada tahap pengembangan dibuat berjalan lokal) Tj
+T*
+(terlebih dahulu. Login sistem menggunakan SSO ID Unila, dan user direpresentasikan sebagai unit) Tj
+T*
+(kerja yang terdiri dari fakultas, UPA, biro, dan pascasarjana.) Tj
+T*
+() Tj
+T*
+(PostgreSQL digunakan sebagai database kerja CRUD lokal, sedangkan SQL Server digunakan sebagai) Tj
+T*
+(database resmi untuk menyimpan data lama dan data baru yang final. Oleh karena itu, rancangan ERD) Tj
+T*
+(PostgreSQL harus menyesuaikan kebutuhan proses aplikasi, user SSO, unit kerja, status validasi, dan) Tj
+T*
+(sinkronisasi ke SQL Server.) Tj
+T*
+() Tj
+T*
+(Langkah paling penting sebelum masuk kode adalah menyelesaikan table mapping dan ERD PostgreSQL) Tj
+T*
+(berdasarkan arsitektur terbaru ini.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000199 00000 n 
+0000000372 00000 n 
+0000002923 00000 n 
+0000003096 00000 n 
+0000005006 00000 n 
+0000005179 00000 n 
+0000006807 00000 n 
+0000006981 00000 n 
+0000008669 00000 n 
+0000008844 00000 n 
+0000011440 00000 n 
+0000011615 00000 n 
+0000013087 00000 n 
+0000013262 00000 n 
+0000014665 00000 n 
+0000014840 00000 n 
+0000016213 00000 n 
+0000016388 00000 n 
+0000017653 00000 n 
+0000017828 00000 n 
+0000019552 00000 n 
+0000019727 00000 n 
+0000021392 00000 n 
+0000021567 00000 n 
+0000023176 00000 n 
+0000023351 00000 n 
+trailer
+<< /Size 29 /Root 1 0 R >>
+startxref
+24996
+%%EOF
