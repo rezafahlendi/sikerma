@@ -12,8 +12,12 @@ use App\Models\KerjasamaTermin;
 use App\Models\Mitra;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class RepositoryController extends Controller
 {
@@ -76,6 +80,18 @@ class RepositoryController extends Controller
         Kerjasama::findOrFail($repository)->delete();
 
         return response()->json(['message' => 'Berhasil hapus data']);
+    }
+
+    public function downloadLampiran(string $lampiran): JsonResponse|StreamedResponse
+    {
+        $model = KerjasamaLampiran::findOrFail($lampiran);
+        $path = $model->storedFilePath();
+
+        if ($path === null || ! Storage::disk(KerjasamaLampiran::STORAGE_DISK)->exists($path)) {
+            return response()->json(['message' => 'File lampiran tidak ditemukan di storage.'], Response::HTTP_NOT_FOUND);
+        }
+
+        return Storage::disk(KerjasamaLampiran::STORAGE_DISK)->download($path, $model->downloadFileName());
     }
 
     public function bentukKegiatan(string $repository): JsonResponse
@@ -205,7 +221,7 @@ class RepositoryController extends Controller
             $this->storeTermin($kerjasama, $request);
         }
 
-        if ($request->hasAny(['dokumen', 'lampiran', 'linkDokumen'])) {
+        if ($request->hasAny(['dokumen', 'lampiran', 'linkDokumen']) || $this->hasLampiranFiles($request)) {
             if ($replaceExisting) {
                 $kerjasama->lampiran()->delete();
             }
@@ -284,11 +300,18 @@ class RepositoryController extends Controller
     private function storeTermin(Kerjasama $kerjasama, Request $request): void
     {
         foreach ($this->items($this->inputValue($request, ['termin', 'terminList'])) as $index => $item) {
+            $bulan = data_get($item, 'bulan');
+            $bulanLabel = data_get($item, 'bulanLabel', data_get($item, 'bulan_label'));
+
+            if ($bulanLabel === null && is_string($bulan) && ! is_numeric($bulan)) {
+                $bulanLabel = $bulan;
+            }
+
             KerjasamaTermin::create([
                 'id_kerjasama' => $kerjasama->id_kerjasama,
                 'termin_ke' => (int) data_get($item, 'terminKe', $index + 1),
-                'bulan' => data_get($item, 'bulan'),
-                'bulan_label' => data_get($item, 'bulanLabel'),
+                'bulan' => $this->monthNumber($bulan),
+                'bulan_label' => $bulanLabel,
                 'tahun' => data_get($item, 'tahun'),
                 'anggaran' => $this->numberValue(data_get($item, 'anggaran', data_get($item, 'jumlah')), 0),
                 'jumlah' => $this->numberValue(data_get($item, 'jumlah'), 0),
@@ -296,25 +319,260 @@ class RepositoryController extends Controller
         }
     }
 
+    private function monthNumber(mixed $value): ?int
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        if (is_numeric($value)) {
+            $month = (int) $value;
+
+            return $month >= 1 && $month <= 12 ? $month : null;
+        }
+
+        $months = [
+            'januari' => 1,
+            'jan' => 1,
+            'februari' => 2,
+            'feb' => 2,
+            'maret' => 3,
+            'mar' => 3,
+            'april' => 4,
+            'apr' => 4,
+            'mei' => 5,
+            'may' => 5,
+            'juni' => 6,
+            'jun' => 6,
+            'juli' => 7,
+            'jul' => 7,
+            'agustus' => 8,
+            'agu' => 8,
+            'aug' => 8,
+            'september' => 9,
+            'sep' => 9,
+            'oktober' => 10,
+            'okt' => 10,
+            'oct' => 10,
+            'november' => 11,
+            'nov' => 11,
+            'desember' => 12,
+            'des' => 12,
+            'dec' => 12,
+        ];
+
+        return $months[strtolower(trim((string) $value))] ?? null;
+    }
+
     private function storeLampiran(Kerjasama $kerjasama, Request $request): void
     {
-        $items = $this->items($this->inputValue($request, ['dokumen', 'lampiran'], []));
+        $items = $this->lampiranItems($request);
 
         if ($request->filled('linkDokumen')) {
             $items[] = ['jenis' => 'link', 'linkUrl' => $request->input('linkDokumen')];
         }
 
         foreach ($items as $item) {
+            $file = $this->uploadedFileFromItem($item);
+            $filePath = data_get($item, 'filePath');
+            $fileName = data_get($item, 'fileName');
+            $fileSize = data_get($item, 'fileSize');
+
+            if ($file instanceof UploadedFile) {
+                $filePath = $this->storeLampiranFile($kerjasama, $file);
+                $fileName = $fileName ?: $file->getClientOriginalName();
+                $fileSize = $fileSize ?: $file->getSize();
+            }
+
             KerjasamaLampiran::create([
                 'id_kerjasama' => $kerjasama->id_kerjasama,
-                'jenis_lampiran' => data_get($item, 'jenis', data_get($item, 'jenisLampiran', 'dokumen')),
-                'file_name' => data_get($item, 'fileName'),
-                'file_path' => data_get($item, 'filePath'),
-                'file_size' => data_get($item, 'fileSize'),
+                'jenis_lampiran' => data_get($item, 'jenis', data_get($item, 'jenisLampiran', data_get($item, 'uploadKey') ? $this->lampiranJenisFromUploadKey((string) data_get($item, 'uploadKey')) : 'dokumen')),
+                'file_name' => $fileName,
+                'file_path' => $filePath,
+                'file_size' => $fileSize,
                 'link_url' => data_get($item, 'linkUrl'),
                 'uploaded_by' => data_get($item, 'uploadedBy'),
             ]);
         }
+    }
+
+    private function lampiranItems(Request $request): array
+    {
+        $items = $this->items($this->inputValue($request, ['dokumen', 'lampiran'], []));
+        $files = $this->uploadedFiles($request);
+        $usedFileKeys = [];
+
+        foreach ($items as $index => $item) {
+            $item = is_array($item) ? $item : ['value' => $item];
+
+            foreach ($this->candidateLampiranFileKeys($index) as $key) {
+                if (isset($files[$key])) {
+                    $item['file'] = $files[$key];
+                    $item['uploadKey'] = $key;
+                    $usedFileKeys[$key] = true;
+                    break;
+                }
+            }
+
+            $items[$index] = $item;
+        }
+
+        foreach ($files as $key => $file) {
+            if (isset($usedFileKeys[$key]) || ! $this->isLampiranUploadKey($key)) {
+                continue;
+            }
+
+            $items[] = [
+                'jenis' => $this->lampiranJenisFromUploadKey($key),
+                'file' => $file,
+                'uploadKey' => $key,
+            ];
+        }
+
+        return $items;
+    }
+
+    private function hasLampiranFiles(Request $request): bool
+    {
+        foreach (array_keys($this->uploadedFiles($request)) as $key) {
+            if ($this->isLampiranUploadKey($key)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return array<string, UploadedFile>
+     */
+    private function uploadedFiles(Request $request): array
+    {
+        $files = [];
+
+        foreach ($request->allFiles() as $key => $value) {
+            $this->flattenUploadedFiles($value, (string) $key, $files);
+        }
+
+        return $files;
+    }
+
+    /**
+     * @param array<string, UploadedFile> $files
+     */
+    private function flattenUploadedFiles(mixed $value, string $key, array &$files): void
+    {
+        if ($value instanceof UploadedFile) {
+            $files[$key] = $value;
+            return;
+        }
+
+        if (! is_array($value)) {
+            return;
+        }
+
+        foreach ($value as $nestedKey => $nestedValue) {
+            $this->flattenUploadedFiles($nestedValue, $key . '.' . $nestedKey, $files);
+        }
+    }
+
+    private function uploadedFileFromItem(mixed $item): ?UploadedFile
+    {
+        if ($item instanceof UploadedFile) {
+            return $item;
+        }
+
+        foreach (['file', 'dokumenFile', 'lampiranFile', 'fileDokumen'] as $key) {
+            $file = data_get($item, $key);
+
+            if ($file instanceof UploadedFile) {
+                return $file;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function candidateLampiranFileKeys(int|string $index): array
+    {
+        $keys = [
+            "dokumen.$index.file",
+            "dokumen.$index.fileDokumen",
+            "dokumen.$index.dokumenFile",
+            "dokumen.$index.lampiranFile",
+            "dokumen.$index",
+            "lampiran.$index.file",
+            "lampiran.$index.fileDokumen",
+            "lampiran.$index.dokumenFile",
+            "lampiran.$index.lampiranFile",
+            "lampiran.$index",
+        ];
+
+        if ((string) $index === '0') {
+            array_push($keys, 'file', 'files.0', 'dokumenFile', 'lampiranFile', 'fileDokumen');
+        }
+
+        return $keys;
+    }
+
+    private function isLampiranUploadKey(string $key): bool
+    {
+        $root = explode('.', $key, 2)[0];
+
+        return in_array($root, [
+            'dokumen',
+            'lampiran',
+            'file',
+            'files',
+            'dokumenFile',
+            'lampiranFile',
+            'fileDokumen',
+            'kontrak',
+            'kak',
+            'rab',
+        ], true);
+    }
+
+    private function lampiranJenisFromUploadKey(string $key): string
+    {
+        $normalized = strtolower($key);
+
+        foreach (['kontrak', 'kak', 'rab'] as $jenis) {
+            if (str_contains($normalized, $jenis)) {
+                return $jenis;
+            }
+        }
+
+        return 'dokumen';
+    }
+
+    private function storeLampiranFile(Kerjasama $kerjasama, UploadedFile $file): string
+    {
+        if (! $file->isValid()) {
+            abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'File lampiran tidak valid.');
+        }
+
+        $directory = KerjasamaLampiran::STORAGE_DIRECTORY . '/' . $kerjasama->id_kerjasama;
+        $path = $file->storeAs($directory, $this->storedLampiranFileName($file), KerjasamaLampiran::STORAGE_DISK);
+
+        if (! is_string($path)) {
+            abort(Response::HTTP_INTERNAL_SERVER_ERROR, 'Gagal menyimpan file lampiran.');
+        }
+
+        return Storage::disk(KerjasamaLampiran::STORAGE_DISK)->url($path);
+    }
+
+    private function storedLampiranFileName(UploadedFile $file): string
+    {
+        $originalName = $file->getClientOriginalName();
+        $extension = $file->getClientOriginalExtension() ?: $file->extension();
+        $baseName = pathinfo($originalName, PATHINFO_FILENAME);
+        $baseName = Str::slug($baseName) ?: 'lampiran';
+
+        return (string) Str::uuid() . '-' . $baseName . ($extension ? '.' . strtolower($extension) : '');
     }
 
     private function items(mixed $value): array

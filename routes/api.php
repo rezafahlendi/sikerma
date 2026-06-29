@@ -26,6 +26,8 @@ Route::get('referensi', [ReferenceController::class, 'resources']);
 Route::get('referensi/{resource}', [ReferenceController::class, 'index']);
 
 Route::get('repository/mydata', [RepositoryController::class, 'myData']);
+Route::get('kerjasama-lampiran/{lampiran}/download', [RepositoryController::class, 'downloadLampiran'])
+    ->name('kerjasama-lampiran.download');
 Route::get('repository/{repository}/bentuk-kegiatan', [KerjasamaBentukController::class, 'byRepository']);
 Route::post('repository/{repository}/bentuk-kegiatan', [KerjasamaBentukController::class, 'storeForRepository']);
 Route::put('repository/{repository}/bentuk-kegiatan/{bentuk}', [KerjasamaBentukController::class, 'updateForRepository']);
@@ -69,5 +71,6 @@ Route::prefix('sql-server')->group(function (): void {
     Route::get('health', [SqlServerReferenceController::class, 'health']);
     Route::get('resources', [SqlServerReferenceController::class, 'resources']);
     Route::post('sync/bentuk-kegiatan', [SqlServerReferenceController::class, 'syncBentukKegiatan']);
+    Route::get('{resource}/options', [SqlServerReferenceController::class, 'options']);
     Route::get('{resource}', [SqlServerReferenceController::class, 'index']);
 });

@@ -254,6 +254,9 @@ trait FormatsFrontendResponses
             'filePath' => $lampiran->file_path,
             'fileSize' => $lampiran->file_size,
             'linkUrl' => $lampiran->link_url,
+            'downloadUrl' => $lampiran->file_path
+                ? route('kerjasama-lampiran.download', ['lampiran' => $lampiran->id_kerjasama_lampiran])
+                : $lampiran->link_url,
         ];
     }
 

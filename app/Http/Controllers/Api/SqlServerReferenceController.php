@@ -18,67 +18,104 @@ class SqlServerReferenceController extends Controller
         'mou' => [
             'table' => 'kerjasama.mou',
             'key' => 'id_mou',
-            'columns' => ['id_mou', 'id_sp', 'id_akt_kerjasama', 'id_dudi', 'sk_mou', 'judul_mou', 'tgl_mulai', 'tgl_selesai', 'id_jenis_dokumen'],
+            'label' => 'judul_mou',
+            'search' => ['sk_mou', 'judul_mou', 'nm_dudi'],
         ],
         'sms-kerjasama' => [
             'table' => 'kerjasama.sms_kerjasama',
             'key' => 'id_sms_kerjasama',
-            'columns' => ['id_sms_kerjasama', 'id_mou', 'id_sms', 'id_sumber_dana', 'id_stat_kerjasama', 'id_tingkat_kerjasama', 'id_bid_kerjasama', 'id_kriteria_mitra', 'id_bntk_giat_kerjasama', 'besaran_kerjasama'],
+            'label' => 'id_sms_kerjasama',
+            'search' => ['id_sms_kerjasama', 'id_mou', 'id_sms'],
         ],
         'unit-mapping' => [
             'table' => 'kerjasama.unit_mapping',
             'key' => 'id_unit_mapping',
-            'columns' => ['id_unit_mapping', 'sikerma_unit_id', 'kode_unit', 'jenjang', 'unit_nama', 'nama_pendek', 'id_sms', 'strategy'],
+            'label' => 'unit_nama',
+            'search' => ['kode_unit', 'unit_nama', 'nama_pendek'],
         ],
         'dudi' => [
             'table' => 'pdrd.dudi',
             'key' => 'id_dudi',
-            'columns' => ['id_dudi', 'nm_lemb', 'jln', 'email', 'website', 'npwp', 'no_tel', 'id_wil', 'id_bu'],
+            'label' => 'nm_lemb',
+            'search' => ['nm_lemb', 'email', 'npwp'],
+        ],
+        'mitra' => [
+            'table' => 'pdrd.dudi',
+            'key' => 'id_dudi',
+            'label' => 'nm_lemb',
+            'search' => ['nm_lemb', 'email', 'npwp'],
         ],
         'satuan-pendidikan' => [
             'table' => 'pdrd.satuan_pendidikan',
             'key' => 'id_sp',
-            'columns' => ['id_sp', 'nm_lemb', 'npsn', 'nm_singkat', 'email', 'website', 'id_wil'],
+            'label' => 'nm_lemb',
+            'search' => ['nm_lemb', 'npsn', 'nm_singkat', 'email'],
         ],
         'sms' => [
             'table' => 'pdrd.sms',
             'key' => 'id_sms',
-            'columns' => ['id_sms', 'id_sp', 'id_induk_sms', 'nm_lemb', 'kode_prodi', 'singkatan', 'stat_prodi', 'email', 'website'],
+            'label' => 'nm_lemb',
+            'search' => ['nm_lemb', 'kode_prodi', 'singkatan', 'email'],
+        ],
+        'aktifitas-kerjasama' => [
+            'table' => 'ref.aktifitas_kerjasama',
+            'key' => 'id_akt_kerjasama',
+            'label' => 'nm_akt_kerjasama',
+            'search' => ['nm_akt_kerjasama', 'ket'],
         ],
         'aktivitas-kerjasama' => [
             'table' => 'ref.aktifitas_kerjasama',
             'key' => 'id_akt_kerjasama',
-            'columns' => ['id_akt_kerjasama', 'nm_akt_kerjasama', 'ket', 'expired_date'],
+            'label' => 'nm_akt_kerjasama',
+            'search' => ['nm_akt_kerjasama', 'ket'],
         ],
         'bentuk-kegiatan-kerjasama' => [
             'table' => 'ref.bentuk_kegiatan_kerjasama',
             'key' => 'id_bntk_giat_kerjasama',
-            'columns' => ['id_bntk_giat_kerjasama', 'nm_bntk_giat_kerjasama', 'ket', 'expired_date'],
+            'label' => 'nm_bntk_giat_kerjasama',
+            'search' => ['nm_bntk_giat_kerjasama', 'ket'],
+        ],
+        'bentuk-kegiatan' => [
+            'table' => 'ref.bentuk_kegiatan_kerjasama',
+            'key' => 'id_bntk_giat_kerjasama',
+            'label' => 'nm_bntk_giat_kerjasama',
+            'search' => ['nm_bntk_giat_kerjasama', 'ket'],
         ],
         'bidang-kerjasama' => [
             'table' => 'ref.bidang_kerjasama',
             'key' => 'id_bid_kerjasama',
-            'columns' => ['id_bid_kerjasama', 'nm_bid_kerjasama', 'expired_date'],
+            'label' => 'nm_bid_kerjasama',
+            'search' => ['nm_bid_kerjasama'],
         ],
         'kriteria-mitra' => [
             'table' => 'ref.kriteria_mitra',
             'key' => 'id_kriteria_mitra',
-            'columns' => ['id_kriteria_mitra', 'nm_kriteria_mitra', 'ket', 'expired_date'],
+            'label' => 'nm_kriteria_mitra',
+            'search' => ['nm_kriteria_mitra', 'ket'],
+        ],
+        'klasifikasi-mitra' => [
+            'table' => 'ref.kriteria_mitra',
+            'key' => 'id_kriteria_mitra',
+            'label' => 'nm_kriteria_mitra',
+            'search' => ['nm_kriteria_mitra', 'ket'],
         ],
         'status-kerjasama' => [
             'table' => 'ref.status_kerjasama',
             'key' => 'id_stat_kerjasama',
-            'columns' => ['id_stat_kerjasama', 'nm_stat_kerjasama', 'ket', 'expired_date'],
+            'label' => 'nm_stat_kerjasama',
+            'search' => ['nm_stat_kerjasama', 'ket'],
         ],
         'sumber-dana' => [
             'table' => 'ref.sumber_dana',
             'key' => 'id_sumber_dana',
-            'columns' => ['id_sumber_dana', 'nm_sumber_dana', 'u_blockgrant', 'u_beasiswa', 'u_lit', 'u_unit_usaha', 'expired_date'],
+            'label' => 'nm_sumber_dana',
+            'search' => ['nm_sumber_dana'],
         ],
         'tingkat-kerjasama' => [
             'table' => 'ref.tingkat_kerjasama',
             'key' => 'id_tingkat_kerjasama',
-            'columns' => ['id_tingkat_kerjasama', 'nm_tingkat_kerjasama', 'expired_date'],
+            'label' => 'nm_tingkat_kerjasama',
+            'search' => ['nm_tingkat_kerjasama'],
         ],
     ];
 
@@ -108,6 +145,9 @@ class SqlServerReferenceController extends Controller
                     'resource' => $name,
                     'table' => $meta['table'],
                     'key' => $meta['key'],
+                    'label' => $meta['label'],
+                    'endpoint' => url('/api/sql-server/' . $name),
+                    'options_endpoint' => url('/api/sql-server/' . $name . '/options'),
                 ])
                 ->values(),
         ]);
@@ -118,18 +158,15 @@ class SqlServerReferenceController extends Controller
         abort_if(! array_key_exists($resource, self::RESOURCES), Response::HTTP_NOT_FOUND, 'Resource SQL Server tidak dikenal.');
 
         $meta = self::RESOURCES[$resource];
-        $limit = min(max((int) $request->query('limit', 10), 1), 100);
+        $limit = min(max((int) $request->query('limit', 100), 1), 1000);
 
         try {
             $query = DB::connection(self::CONNECTION)->table($meta['table']);
+            $this->applyFilters($query, $request, $meta);
 
-            if ($request->filled('id')) {
-                $query->where($meta['key'], $request->query('id'));
-            }
-
-            $total = DB::connection(self::CONNECTION)->table($meta['table'])->count();
+            $total = (clone $query)->count();
             $rows = $query
-                ->select($meta['columns'])
+                ->select($meta['columns'] ?? ['*'])
                 ->orderBy($meta['key'])
                 ->limit($limit)
                 ->get();
@@ -138,12 +175,76 @@ class SqlServerReferenceController extends Controller
                 'connection' => self::CONNECTION,
                 'resource' => $resource,
                 'source_table' => $meta['table'],
+                'key' => $meta['key'],
+                'label' => $meta['label'],
                 'total' => $total,
                 'limit' => $limit,
                 'data' => $rows,
             ]);
         } catch (Throwable $exception) {
             return $this->errorResponse($exception);
+        }
+    }
+
+    public function options(Request $request, string $resource): JsonResponse
+    {
+        abort_if(! array_key_exists($resource, self::RESOURCES), Response::HTTP_NOT_FOUND, 'Resource SQL Server tidak dikenal.');
+
+        $meta = self::RESOURCES[$resource];
+        $limit = min(max((int) $request->query('limit', 1000), 1), 1000);
+
+        try {
+            $query = DB::connection(self::CONNECTION)->table($meta['table']);
+            $this->applyFilters($query, $request, $meta);
+
+            $rows = $query
+                ->select([$meta['key'], $meta['label']])
+                ->orderBy($meta['label'])
+                ->limit($limit)
+                ->get()
+                ->map(fn ($row): array => [
+                    'value' => $row->{$meta['key']},
+                    'label' => $row->{$meta['label']},
+                ])
+                ->values();
+
+            return response()->json([
+                'connection' => self::CONNECTION,
+                'resource' => $resource,
+                'source_table' => $meta['table'],
+                'key' => $meta['key'],
+                'label' => $meta['label'],
+                'total' => $rows->count(),
+                'data' => $rows,
+            ]);
+        } catch (Throwable $exception) {
+            return $this->errorResponse($exception);
+        }
+    }
+
+    private function applyFilters($query, Request $request, array $meta): void
+    {
+        if ($request->filled('id')) {
+            $query->where($meta['key'], $request->query('id'));
+        }
+
+        if ($request->boolean('activeOnly') && str_starts_with($meta['table'], 'ref.')) {
+            $query->where(function ($query): void {
+                $query->whereNull('expired_date')
+                    ->orWhere('expired_date', '>=', now());
+            });
+        }
+
+        if ($request->filled('q')) {
+            $search = (string) $request->query('q');
+            $columns = $meta['search'] ?? [$meta['label']];
+
+            $query->where(function ($query) use ($columns, $search): void {
+                foreach ($columns as $index => $column) {
+                    $method = $index === 0 ? 'where' : 'orWhere';
+                    $query->{$method}($column, 'like', '%' . $search . '%');
+                }
+            });
         }
     }
 
